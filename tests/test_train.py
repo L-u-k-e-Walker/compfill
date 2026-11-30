@@ -161,6 +161,17 @@ def test_stage_pressures_with_drops():
         stage_pressures(1e5, 100e5, 3, 0.0, ratios=[50.0, 4.0])
 
 
+def test_idle_train_passes_gas_through():
+    """Tank below suction pressure (THEORY 4.1): no compression, no work, coolers do not
+    heat, and the isothermal reference work is zero (not an expansion's negative work)."""
+    air = Fluid("air")
+    tr = run_train(air, TrainSpec(N=3), 1.01325e5, 293.15, 0.5e5, 0.006)
+    assert tr.idle and tr.W_shaft == 0.0 and tr.W_iso == 0.0
+    assert tr.Q_ic == 0.0 and tr.Q_ac == 0.0
+    assert tr.delivered.T == pytest.approx(293.15, abs=0.01)   # 20 C gas, coolers set to 30 C
+    assert tr.delivered.P == pytest.approx(1.01325e5 * 0.99 ** 3, rel=1e-12)
+
+
 def test_scale_ratios_keeps_equal_ratios_equal():
     r = scale_ratios([4.0, 4.0, 4.0], 1e5, 64e5, 8e5)
     assert r == pytest.approx([2.0, 2.0, 2.0])

@@ -1,16 +1,11 @@
 # STATUS
 
-- **Current phase:** 3 (CLI + YAML case files + Streamlit app): complete, waiting at
-  **GATE 3**.
-- **Branch:** `phase-3` (not merged, not pushed). `main` has Phases 0–2.
-- **Gate 3 material:**
-  - `examples/README.md` and the 7 example folders (case.yaml + output/);
-  - the app: `conda run -n fill compfill app`, or
-    `conda run -n fill streamlit run app/streamlit_app.py`;
-  - CLI: `compfill run|validate|sweep|examples|app`.
-  - Tests: 77 pass.
-- **Waiting for:** your try-out of the app and CLI, and Gate 3 approval.
-- **Next step after approval:** merge `phase-3` → `main`, branch `phase-4` (docs). Then:
-  - README (install, usage, examples);
-  - "how it works" walkthrough mapping equations to code;
-  - "what changes when" table, with each predicted direction confirmed by a test or sweep.
+- **Project complete** (2026-11-30). Phases 0–4 done and merged into `main`.
+- **Phase 5** (optional: reciprocating volumetric efficiency, motor part-load curve):
+  declined by the user, 2026-11-30. Not started.
+- **Branch:** `main` (pushed). Phase branches `phase-0` … `phase-4` kept on the remote.
+- **Docs:** `README.md`, `docs/HOW_IT_WORKS.md`, `docs/THEORY.md`,
+  `docs/WHAT_CHANGES_WHEN.md` (+ `studies/what_changes_when/`, guarded by
+  `tests/test_what_changes_when.py`), `docs/CASE_FILES.md`, `docs/RECON.md`.
+- **Tests:** 80 pass (`python -m pytest -q`, ~60 s).
+- **Waiting for:** nothing.

@@ -312,7 +312,9 @@ def run_train(fluid, spec: TrainSpec, P_in, T_in, P_out, m_dot, check_phases=Tru
     W_shaft = sum(s.W for s in stages)
     eta_mm = spec.eta_mech * spec.eta_motor
     W_elec = W_shaft / eta_mm
-    w_iso, reason = isothermal_work(fluid, P_in, T_in, delivered.P, check_phases)
+    # Idle train (tank below suction pressure): nothing has to be compressed, so the
+    # isothermal reference work is zero, not the negative work of an expansion.
+    w_iso, reason = (0.0, None) if idle else isothermal_work(fluid, P_in, T_in, delivered.P, check_phases)
     if reason:
         warnings.append(reason)
     W_iso = None if w_iso is None else m_dot * w_iso

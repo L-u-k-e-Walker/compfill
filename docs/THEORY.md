@@ -242,7 +242,7 @@ a backend but must never be mixed across backends.
 - Input and output in SI, bar (absolute), bar(g), MPa, kPa, psia, psig; K, °C, °F.
 - Gauge units need atmospheric pressure: a knob, default 101.325 kPa. Gauge is converted
   with $P = P_g + P_{atm}$.
-- Function: `units.to_SI`, `units.from_SI`.
+- Functions: `units.pressure_to_SI`, `units.pressure_from_SI`, `units.temperature_to_SI`, `units.temperature_from_SI`.
 
 **Note for Gate 1**: "241 bar (3,500 psig)" is ambiguous.
 - 3,500 psig = 3,514.7 psia = 242.33 bar(a) = 241.32 bar(g).
@@ -412,14 +412,19 @@ $$\dot W_{iso} = \dot m\left[\,\big(h(P_{out},T_{in}) - h(P_{in},T_{in})\big) - 
 Real-gas, from the steady-flow energy and entropy balances with heat exchanged only at
 $T_{in}$. Ideal-gas check: $\dot W_{iso} = \dot m R T_{in}\ln(P_{out}/P_{in})$ (test 1).
 
+*Changed in Phase 4*: when the train idles (tank below suction pressure, 4.1), $\dot W_{iso} = 0$.
+Before, the formula was applied from $P_{in}$ down to the slightly lower delivered pressure and
+gave a small negative "work". Nothing has to be compressed, so the reference is zero
+(`train.run_train`; test `test_idle_train_passes_gas_through`).
+
 Efficiencies reported:
 
 | Name | Definition | Function |
 |---|---|---|
 | stage isentropic | $\eta_{s,i} = (h_{2s}-h_1)/(h_2-h_1)$ (equals the input, or the equivalent value in polytropic mode) | `train.stage` |
-| train isentropic | $\eta_{s,train} = \sum_i \dot m\,w_{s,i} / \sum_i \dot m\,w_i$ | `train.summary` |
-| overall isothermal (shaft) | $\eta_{iso} = \dot W_{iso}/\dot W_{shaft}$ | `train.summary` |
-| overall isothermal (electric) | $\dot W_{iso}/\dot W_{elec}$ | `train.summary` |
+| train isentropic | $\eta_{s,train} = \sum_i \dot m\,w_{s,i} / \sum_i \dot m\,w_i$ | `train.run_train` |
+| overall isothermal (shaft) | $\eta_{iso} = \dot W_{iso}/\dot W_{shaft}$ | `train.run_train` |
+| overall isothermal (electric) | $\dot W_{iso}/\dot W_{elec}$ | `train.run_train` |
 | mechanical × motor | $\eta_m\,\eta_{mot}$ | input |
 
 Note on "train isentropic efficiency":
@@ -459,7 +464,7 @@ Initial state:
 Kinetic energy of the incoming jet is neglected (it is part of $h_{in}$ only through the
 stagnation state). Wall heat capacity is constant (assumed, see 7.4).
 
-Functions: `tank.Tank` (geometry, wall), `fill.rhs` (the three equations), `tank.gas_state`.
+Functions: `tank.Tank` (geometry, wall), `fill._rhs_factory` (the three equations), `fill._Gas` (T and P from m and U).
 
 ---
 
@@ -527,7 +532,7 @@ $$G^* = P_r\sqrt{\frac{k}{R T_r}}\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}}
 - The target pressure must be below $P_r$, otherwise the fill can never finish; checked at input.
 - The run also stops if the flow falls below a small fraction (1e-6) of its initial value.
 
-Functions: `orifice.mass_flux`, `orifice.choked_pressure`, `fill.inflow_modeB`.
+Functions: `orifice.Orifice` (`mass_flux`, `choked_pressure`, `mass_flow`), `fill.ReservoirSupply`.
 
 ### 6.3b Supply at a given temperature (*added in Phase 2*)
 
@@ -551,7 +556,7 @@ constant mass.
 - The settle phase uses the "after filling" inner coefficient (7.4), even if the fill was
   adiabatic. The adiabatic switch applies to the fill only.
 
-Function: `fill.settle`.
+Function: `fill.run_fill` (the settle is its second integration).
 
 ### 6.5 Overfill solver
 
@@ -678,7 +683,7 @@ Two further checks:
 
 Function: `balance.close`.
 
-**Sankey flows** (`balance.sankey`):
+**Sankey flows** (`balance.sankey_flows`; the app's three-level version is `plots.fig_sankey`):
 - electric → {shaft, motor/mech losses};
 - shaft → {intercooler heat, aftercooler heat, energy carried into the tank};
 - energy into tank → {stored in gas, into wall, to ambient}.
@@ -727,20 +732,24 @@ Also tested (unit tests):
 
 ---
 
-## 11. Planned modules and equation map
+## 11. Modules and equation map
+
+*Changed in Phase 4*: this was the plan written at Gate 0; the names now match the built code
+(checked by a script against the package). A narrative tour that follows one run through these
+functions is in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
 
 Package `src/compfill/`:
 
 | Module | Contents | Sections |
 |---|---|---|
 | `props.py` | `Fluid` (HEOS/PR wrapper: `state_PT`, `state_DT`, `T_from_Ph`, `T_from_Ps`, `T_from_rhou`, `check_phase`, `transport`), `IdealGas`, `PropertyError`, `make_fluid(spec, backend)` | 2 |
-| `units.py` | `to_SI`, `from_SI`, standard-condition presets, `std_to_mass_flow`, `mass_to_std_volume` | 3 |
-| `train.py` | `stage_pressures`, `stage`, `stage_polytropic`, `cooler`, `run_train`, `isothermal_work`, `summary`, `auto_stages`, `optimise_ratios`, `stage_sweep` | 4 |
-| `orifice.py` | `mass_flux`, `choked_pressure` | 6.3 |
-| `heat.py` | `constant_h`, `woodfield2007`, `daney1976`, `biot_check` | 7 |
-| `tank.py` | `Tank` (V, areas, wall), `gas_state(m, U)` | 5 |
-| `fill.py` | `rhs`, `fill_modeA`, `fill_modeB`, `settle`, `overfill`, `Result` | 5, 6 |
-| `balance.py` | `close`, `sankey` | 8 |
+| `units.py` | `pressure_to_SI`, `pressure_from_SI`, `temperature_to_SI`, `temperature_from_SI`, `REFERENCES` (standard-condition presets), `reference_density`, `std_to_mass_flow`, `mass_to_std_volume` | 3 |
+| `train.py` | `stage_pressures`, `stage`, `stage_polytropic`, `cooler`, `run_train`, `isothermal_work`, `TrainResult`, `auto_stages`, `optimise_ratios`, `stage_sweep` | 4 |
+| `orifice.py` | `Orifice` (`mass_flux`, `choked_pressure`, `mass_flow`) | 6.3 |
+| `heat.py` | `H_IN_FILL`, `H_IN_SETTLE`, `H_OUT` (constants with source), `expansion_coefficient`, `rayleigh`, `woodfield2007`, `daney1976` | 7 |
+| `tank.py` | `WALL_MATERIALS` (cp with source), `WallLayer`, `Tank` (V, areas, wall heat capacity, h values, `biot_warnings`) | 5, 7 |
+| `fill.py` | `CompressorSupply` (mode A), `ReservoirSupply` (mode B), `TemperatureSupply`, `FillCase`, `FillResult`, `_Gas`, `_h_in`, `_rhs_factory`, `run_fill` (fill + settle), `overfill` | 5, 6 |
+| `balance.py` | `close`, `sankey_flows` | 8 |
 | `case.py` | YAML case files: quantities with units (`3500 psig`, `20 C`, `300 SLPM`), DEFAULTS with their sources, every input logged as user / cited / assumed (*Phase 3*) | 5 knobs |
 | `plots.py` | matplotlib (reports) and plotly (app) figures | 9 |
 | `report.py` | key-output tables (Markdown), history / stage / T–s / Sankey figures (*Phase 2*) | 9 |
