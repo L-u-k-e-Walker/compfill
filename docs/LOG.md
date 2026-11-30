@@ -222,3 +222,8 @@
   - Doc claims checked against runs: the Python snippet output, the YAML example validates,
     balance residuals ~1e-14 (I first wrote 1e-8), lesson numbers (heat capacities, Z).
 - Tests: 80 pass (~60 s).
+
+## 2026-11-30: Phase 4 approved; Phase 5 declined
+
+- User approved the Phase 4 docs; `phase-4` merged into `main` and pushed.
+- User declined optional Phase 5. The project is complete at Phases 0–4.
