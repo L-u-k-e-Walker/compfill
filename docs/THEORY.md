@@ -110,7 +110,13 @@ Rules (each from RECON §2–5):
      call is retried without the phase imposed.
 3. **Validity window**: if T or P leaves $[\max_i T_{min,i},\ \min_i T_{max,i}] \times (0,\ \min_i p_{max,i}]$,
    stop with a message naming the limit. CoolProp would extrapolate silently (RECON §2, trap 3).
-4. **Errors**: every CoolProp `ValueError` is re-raised as compfill's `PropertyError`, with
+4. **Gas constant**: $R$ and $Z$ come from the equation of state itself
+   (`gas_constant()/M`, `compressibility_factor()`), not from CODATA.
+   - Reference EOSs were fitted with the gas constant of their day (e.g. 8.31451 J/(mol K)
+     for N2), so CODATA would make $Z - 1$ wrong by about 6e-6 at low pressure.
+   - The ideal-gas mode uses the same $R$, so the low-pressure limits agree (test 4).
+   - A PT state keeps the input P and T exactly, and a DT state keeps ρ and T exactly.
+5. **Errors**: every CoolProp `ValueError` is re-raised as compfill's `PropertyError`, with
    - the gas,
    - the backend,
    - the inputs, and
@@ -128,11 +134,19 @@ So for a given target there is exactly one T, and a bracketing root finder will 
 **Method** (`props.solve_T`):
 1. Start from a guess $T_g$: the previous value in a time loop, otherwise $T_g$ from the
    ideal-gas relation.
-2. Bracket: $[T_g/1.05,\ T_g \cdot 1.05]$, widened by a further factor 1.05 each step until the
-   residual changes sign, clipped to the validity window.
+2. Bracket: $[T_g/1.05,\ T_g \cdot 1.05]$, widened only on the side where the root must be
+   (the property rises with T), by a growing factor (1.05 → at most 2), clipped to the
+   validity window.
+   - A trial temperature that gives an invalid state (a spurious gas-imposed root, or a
+     pressure outside the validity range) is not fatal: the trial steps back toward the last
+     valid temperature.
+   - An invalid guess is replaced by the nearest valid temperature (search ×1.1 up and down).
 3. Solve: Brent's method (`scipy.optimize.brentq`), tolerance 1e-9 K.
-4. **Residual check**: recompute the target property at the found T, and require
-   |relative residual| < 1e-8. If not, stop with `PropertyError`.
+4. **Residual check**: recompute the target property at the found T, and require a
+   **temperature-equivalent residual** below 1e-6 K: $|\Delta h|/c_p$, $T|\Delta s|/c_p$ or
+   $|\Delta u|/c_v$. If not, stop with `PropertyError`.
+   - *Changed in Phase 1* from "relative residual < 1e-8": a relative residual depends on
+     the arbitrary zero of h, s and u, while a residual in kelvin does not.
 
    This catches the silent errors seen in RECON §3.3. Prototype accuracy was better than
    1e-9 K against CoolProp's own flashes, at 0.01–0.5 ms per solve (RECON §4).
@@ -193,7 +207,7 @@ Used for verification and for "how big is the real-gas effect".
 
 - $c_p$: CoolProp's ideal-gas heat capacity $c_{p}^0$ of the composition at a reference
   temperature (default: inlet suction temperature), or a user-given value.
-- $R = R_u/M$, $c_v = c_p - R$, $k = c_p/c_v$.
+- $R$ = the gas constant of the real-gas EOS for this composition (≈ $R_u/M$, see 2.2 rule 4), $c_v = c_p - R$, $k = c_p/c_v$.
 - Air at 20 °C: $c_p$ = 1004.5 J/(kg K), $k$ = 1.4001 (RECON `03_log.txt`).
 
 $$P = \rho R T,\qquad h = c_p T,\qquad u = c_v T,\qquad s = c_p \ln\frac{T}{T_0} - R\ln\frac{P}{P_0}$$
@@ -321,13 +335,20 @@ Why use it: the isentropic efficiency of a stage depends on its pressure ratio, 
 same machine quality. Polytropic efficiency does not, so it compares stages of different ratio
 fairly.
 
-Real-gas implementation ("stepwise" integration; no formula needed):
-- split the stage ratio into $n$ equal sub-ratios $r^{1/n}$;
-- apply the isentropic-efficiency step above to each with $\eta_s = \eta_p$.
+Real-gas implementation: integrate the definition itself as an ordinary differential
+equation along the compression path, in the variable $x = \ln P$:
 
-As $n \to \infty$ this follows the path definition exactly. $n$ is increased (start 20,
-doubling) until $T_d$ changes by < 1 mK. The stage's equivalent isentropic efficiency
-$(h_{2s}-h_1)/(h_2-h_1)$ is reported too. Function: `train.stage_polytropic`.
+$$\frac{dh}{dx} = \frac{P\,v}{\eta_p} = \frac{P}{\rho(P, h)\,\eta_p},\qquad h(x_s) = h_1,\quad x \text{ from } \ln P_s \text{ to } \ln P_d$$
+
+- Solved with `scipy.integrate.solve_ivp` (RK45, relative tolerance 1e-10).
+- Each step needs $\rho(P, h)$, which comes from the inverse solve T(P, h) of 2.3.
+- *Changed in Phase 1* from the planned "stepwise" method (many small isentropic steps):
+  the stepwise method converges to this same path only slowly (error about 1/n), while the
+  ODE is exact to solver tolerance with far fewer property calls. Same definition, better
+  numerics.
+
+The stage's equivalent isentropic efficiency $(h_{2s}-h_1)/(h_2-h_1)$ is reported too.
+Function: `train.stage_polytropic`.
 
 Ideal-gas conversion (documented, and used in test 1b):
 
@@ -652,7 +673,7 @@ Function: `balance.close`.
 | # | Test | Expected result | Tolerance |
 |---|---|---|---|
 | 1a | ideal gas, one isentropic stage | $T_2 = T_1 r^{(k-1)/k}$; $w_s = c_p T_1(r^{(k-1)/k}-1)$; actual $T_2 = T_1 + (T_{2s}-T_1)/\eta_s$ | 1e-9 relative |
-| 1b | ideal gas, polytropic stage | $T_2/T_1 = r^{(k-1)/(k\eta_p)}$ and the $\eta_s$–$\eta_p$ conversion | 1e-4 relative (stepwise convergence) |
+| 1b | ideal gas, polytropic stage | $T_2/T_1 = r^{(k-1)/(k\eta_p)}$ and the $\eta_s$–$\eta_p$ conversion | 1e-8 relative (ODE tolerance) |
 | 1c | ideal gas, isothermal reference | $W_{iso} = \dot m R T \ln(P_2/P_1)$ | 1e-9 relative |
 | 2 | ideal gas, N stages with perfect intercooling, no pressure drop | SLSQP minimisation of total work over the ratios (product fixed) returns equal ratios; equal-ratio work ≤ optimiser's within tolerance; N = 2..6 | ratios equal within 1e-4 |
 | 3 | adiabatic fill of an (almost) evacuated tank from a constant-enthalpy ideal-gas source | $T_{final} = k\,T_{in}$; start from $m_0/m_{end}$ = 1e-6 and show convergence as $m_0 \to 0$ | 1e-3 relative |
@@ -687,6 +708,7 @@ Package `src/compfill/`:
 | `balance.py` | `close`, `sankey` | 8 |
 | `case.py` | YAML case schema, defaults with provenance tags (cited / assumed / user) | 5 knobs |
 | `plots.py` | matplotlib (reports) and plotly (app) figures | 9 |
+| `plotstyle.py` | shared matplotlib style (dataviz reference palette, light mode) | — |
 | `cli.py` | `compfill run case.yaml`, `compfill sweep ...` (Phase 3) | — |
 | `app/streamlit_app.py` | Streamlit app (Phase 3) | — |
 
