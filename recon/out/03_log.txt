@@ -1,0 +1,123 @@
+                                      n  ok  max|dT| ours  max|dT| CoolProp  ms ours (median)  ms CoolProp (median)
+backend fluid                  kind                                                                                
+HEOS    Air                    DU    25  25  1.810758e-07      1.810758e-07             0.101                 0.008
+                               PH    25  25  3.816467e-10      1.449507e-10             0.041                 0.030
+                               PS    25  25  2.858087e-10      2.356018e-08             0.046                 0.040
+        CarbonDioxide          DU    24  24  8.628240e-07      8.627720e-07             0.033                 0.021
+                               PH    24  22  2.554543e-10      5.186855e-07             0.145                 0.091
+                               PS    24  22  5.786660e-11      1.590930e-07             0.133                 0.105
+        CarbonDioxide&Nitrogen DU    25  19  1.308536e-10      1.205080e-11             0.044                 5.721
+                               PH    25  19  1.330136e-11      5.798029e-12             0.435                 1.461
+                               PS    25  19  8.753887e-11      3.410605e-13             0.309                 1.454
+        Helium                 DU    25  25  1.671461e-08      1.671461e-08             0.011                 0.007
+                               PH    25  25  2.888783e-10      2.180750e-07             0.037                 0.027
+                               PS    25  25  1.497256e-10      2.054767e-07             0.047                 0.047
+        Hydrogen               DU    25  25  3.867626e-10      7.003109e-11             0.012                 0.007
+                               PH    25  25  2.565912e-10      1.724375e-07             0.028                 0.026
+                               PS    25  25  5.206857e-11      2.646646e-07             0.035                 0.031
+        Methane                DU    25  25  3.795089e-07      3.795083e-07             0.021                 0.013
+                               PH    25  25  3.457217e-10      3.316131e-09             0.074                 0.052
+                               PS    25  25  2.999059e-10      4.324427e-07             0.068                 0.055
+        Methane&CarbonDioxide  DU    24  24  3.838068e-10      1.432454e-11             0.043                 6.102
+                               PH    24  24  2.262368e-10      3.914238e-10             0.351                 0.925
+                               PS    24  24  3.562945e-10      2.842171e-13             0.323                 0.912
+                               PT     1   0           NaN               NaN               NaN                   NaN
+        Nitrogen               DU    25  25  2.117555e-07      2.118185e-07             0.020                 0.013
+                               PH    25  25  3.237801e-10      6.912160e-11             0.070                 0.053
+                               PS    25  25  2.639808e-10      1.447154e-08             0.077                 0.070
+        Nitrogen&Hydrogen      DU    25  25  2.546585e-10      2.563638e-10             0.024                 2.087
+                               PH    25  25  1.414548e-10      7.105427e-12             0.203                 0.674
+                               PS    25  25  1.059561e-10      3.016680e-10             0.224                 0.719
+        Nitrogen&Oxygen        DU    25  25  2.198135e-10      2.221441e-10             0.031                 2.652
+                               PH    25  25  3.979039e-10      4.429239e-10             0.285                 0.674
+                               PS    25  25  2.698926e-10      1.341505e-11             0.312                 0.651
+        Nitrogen&Oxygen&Argon  DU    25  25  2.993943e-10      2.090701e-10             0.043                 4.361
+                               PH    25  25  3.821015e-10      1.869296e-10             0.482                 1.122
+                               PS    25  25  2.836487e-10      2.050911e-10             0.525                 1.145
+PR      Hydrogen               DU    10  10  3.871037e-10      1.136868e-13             0.011                 0.005
+                               PH    10  10  2.277716e-10               NaN             0.022                   NaN
+                               PS    10  10  2.526122e-10               NaN             0.028                   NaN
+                               PT    15   0           NaN               NaN               NaN                   NaN
+        Nitrogen               DU    11  11  3.005880e-10      1.421085e-13             0.013                 0.005
+                               PH    11   7  2.464731e-10               NaN             0.024                   NaN
+                               PS    11   8  1.498961e-10               NaN             0.028                   NaN
+                               PT    14   0           NaN               NaN               NaN                   NaN
+        Nitrogen&Oxygen&Argon  DU    25  25  8.293455e-11      2.326033e-10             0.019                 0.047
+                               PH    25  25  2.967226e-10      1.750777e-11             0.020                 0.159
+                               PS    25  25  3.202558e-10      1.558647e-10             0.023                 0.159
+
+Failures of our solver:
+    backend                   fluid       T      P_bar kind                                                                               err
+381    HEOS           CarbonDioxide  250.00  241.00000   PH                      no root for PH=6594.584434793509 in T window [256.7, 1000.0]
+382    HEOS           CarbonDioxide  250.00  241.00000   PS                      no root for PS=32.25568664737739 in T window [256.7, 1000.0]
+384    HEOS           CarbonDioxide  250.00  450.00000   PH                      no root for PH=6865.870354756964 in T window [256.7, 1000.0]
+385    HEOS           CarbonDioxide  250.00  450.00000   PS                     no root for PS=30.108508793921832 in T window [256.7, 1000.0]
+603    HEOS  CarbonDioxide&Nitrogen  250.00   50.00000   PH  solver_rho_Tp was unable to find a solution for T=   268.302, p=     5e+06, with
+604    HEOS  CarbonDioxide&Nitrogen  250.00   50.00000   PS  solver_rho_Tp was unable to find a solution for T=   268.312, p=     5e+06, with
+605    HEOS  CarbonDioxide&Nitrogen  250.00   50.00000   DU                      no root for DU=7191.071294046715 in T window [217.6, 1000.0]
+606    HEOS  CarbonDioxide&Nitrogen  250.00  241.00000   PH                      no root for PH=6987.204781003693 in T window [217.6, 1000.0]
+607    HEOS  CarbonDioxide&Nitrogen  250.00  241.00000   PS                      no root for PS=46.03045013712347 in T window [217.6, 1000.0]
+621    HEOS  CarbonDioxide&Nitrogen  293.15  241.00000   PH                     no root for PH=10538.631637082926 in T window [217.6, 1000.0]
+622    HEOS  CarbonDioxide&Nitrogen  293.15  241.00000   PS                      no root for PS=59.11851557987964 in T window [217.6, 1000.0]
+636    HEOS  CarbonDioxide&Nitrogen  350.00  241.00000   PH                     no root for PH=15772.104353133709 in T window [217.6, 1000.0]
+637    HEOS  CarbonDioxide&Nitrogen  350.00  241.00000   PS                      no root for PS=75.41586552212733 in T window [217.6, 1000.0]
+638    HEOS  CarbonDioxide&Nitrogen  350.00  241.00000   DU                      no root for DU=14014.40109544133 in T window [217.6, 1000.0]
+641    HEOS  CarbonDioxide&Nitrogen  350.00  450.00000   DU                     no root for DU=12201.755051953449 in T window [217.6, 1000.0]
+651    HEOS  CarbonDioxide&Nitrogen  450.00  241.00000   PH                      no root for PH=23350.39996630421 in T window [217.6, 1000.0]
+652    HEOS  CarbonDioxide&Nitrogen  450.00  241.00000   PS                      no root for PS=94.63293176251847 in T window [217.6, 1000.0]
+653    HEOS  CarbonDioxide&Nitrogen  450.00  241.00000   DU                     no root for DU=20122.276504642872 in T window [217.6, 1000.0]
+656    HEOS  CarbonDioxide&Nitrogen  450.00  450.00000   DU                      no root for DU=18197.24748848517 in T window [217.6, 1000.0]
+666    HEOS  CarbonDioxide&Nitrogen  600.00  241.00000   PH                     no root for PH=31719.535341385174 in T window [217.6, 1000.0]
+667    HEOS  CarbonDioxide&Nitrogen  600.00  241.00000   PS                     no root for PS=110.74461210679713 in T window [217.6, 1000.0]
+671    HEOS  CarbonDioxide&Nitrogen  600.00  450.00000   DU                     no root for DU=25484.620225911247 in T window [217.6, 1000.0]
+681    HEOS   Methane&CarbonDioxide  250.00  241.00000   PT  solver_rho_Tp was unable to find a solution for T=       250, p=  2.41e+07, with
+898      PR                Nitrogen  250.00   10.00000   PH                      Unable to find gaseous density for T: 356.578 K, p: 1e+06 Pa
+901      PR                Nitrogen  250.00   50.00000   PH       Cubic has three roots, but phase not imposed and guess density not provided
+902      PR                Nitrogen  250.00   50.00000   PS       Cubic has three roots, but phase not imposed and guess density not provided
+904      PR                Nitrogen  250.00  241.00000   PH       Cubic has three roots, but phase not imposed and guess density not provided
+905      PR                Nitrogen  250.00  241.00000   PS       Cubic has three roots, but phase not imposed and guess density not provided
+907      PR                Nitrogen  250.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+914      PR                Nitrogen  293.15   50.00000   PH       Cubic has three roots, but phase not imposed and guess density not provided
+915      PR                Nitrogen  293.15   50.00000   PS       Cubic has three roots, but phase not imposed and guess density not provided
+917      PR                Nitrogen  293.15  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+918      PR                Nitrogen  293.15  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+919      PR                Nitrogen  350.00    1.01325   PT                         Unable to find gaseous density for T: 350 K, p: 101325 Pa
+920      PR                Nitrogen  350.00   10.00000   PT                          Unable to find gaseous density for T: 350 K, p: 1e+06 Pa
+921      PR                Nitrogen  350.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+922      PR                Nitrogen  350.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+923      PR                Nitrogen  350.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+930      PR                Nitrogen  450.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+931      PR                Nitrogen  450.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+932      PR                Nitrogen  450.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+939      PR                Nitrogen  600.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+940      PR                Nitrogen  600.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+941      PR                Nitrogen  600.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+948      PR                Hydrogen  250.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+949      PR                Hydrogen  250.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+950      PR                Hydrogen  250.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+957      PR                Hydrogen  293.15   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+958      PR                Hydrogen  293.15  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+959      PR                Hydrogen  293.15  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+966      PR                Hydrogen  350.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+967      PR                Hydrogen  350.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+968      PR                Hydrogen  350.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+975      PR                Hydrogen  450.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+976      PR                Hydrogen  450.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+977      PR                Hydrogen  450.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+984      PR                Hydrogen  600.00   50.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+985      PR                Hydrogen  600.00  241.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+986      PR                Hydrogen  600.00  450.00000   PT       Cubic has three roots, but phase not imposed and guess density not provided
+
+Cricondentherm guard values:
+  CarbonDioxide&Nitrogen [0.9, 0.1]:  ('ok', 296.42290483117154)
+  Nitrogen&Oxygen&Argon [0.7812, 0.2096, 0.0092]:  ('ok', 132.87005040071296)
+  Methane&CarbonDioxide [0.8, 0.2]:  ('error', 'ValueError: Zero occurred in row 3, the matrix is singular. ')
+  Nitrogen&Hydrogen [0.5, 0.5]:  ('ok', 1024.1901680829767)
+  CarbonDioxide None:  ('ok', 304.1282000029807)
+
+Ideal-gas cp0 at 293.15 K (J/kg/K) and k = cp0/(cp0 - R):
+  HEOS Air: cp0=1004.46  R=287.047  k=1.4001
+  HEOS Nitrogen&Oxygen&Argon: cp0=1004.69  R=287.115  k=1.4001
+  HEOS Hydrogen: cp0=14284.84  R=4124.483  k=1.4059
+  HEOS CarbonDioxide: cp0=838.68  R=188.923  k=1.2908
+  PR Nitrogen&Oxygen&Argon: cp0=1004.69  R=287.115  k=1.4001

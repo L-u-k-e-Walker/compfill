@@ -1,0 +1,182 @@
+CoolProp 8.0.0
+Nitrogen       CAS 7727-37-9  Tc   126.19 K  pc    33.96 bar  Tmin   63.15  Tmax  2000.0 K  pmax    22000 bar  EOS Span-JPCRD-2000
+Oxygen         CAS 7782-44-7  Tc   154.60 K  pc    50.46 bar  Tmin   54.36  Tmax  2000.0 K  pmax      800 bar  EOS Schmidt-FPE-1985,Stewart-JPCRD-1991
+Argon          CAS 7440-37-1  Tc   150.69 K  pc    48.63 bar  Tmin   83.81  Tmax  2000.0 K  pmax    10000 bar  EOS Tegeler-JPCRD-1999
+CarbonDioxide  CAS 124-38-9   Tc   304.13 K  pc    73.77 bar  Tmin  216.59  Tmax  2000.0 K  pmax     8000 bar  EOS Span-JPCRD-1996
+Hydrogen       CAS 1333-74-0  Tc    33.14 K  pc    12.96 bar  Tmin   13.96  Tmax  1000.0 K  pmax    20000 bar  EOS Leachman-JPCRD-2009
+Methane        CAS 74-82-8    Tc   190.56 K  pc    45.99 bar  Tmin   90.69  Tmax   625.0 K  pmax    10000 bar  EOS Setzmann-JPCRD-1991
+Helium         CAS 7440-59-7  Tc     5.20 K  pc     2.28 bar  Tmin    2.18  Tmax  2000.0 K  pmax    10000 bar  EOS OrtizVega-JPCRD-2019
+Air            CAS AIR.PPF    Tc   132.53 K  pc    37.86 bar  Tmin   59.75  Tmax  2000.0 K  pmax    20000 bar  EOS Lemmon-JPCRD-2000
+
+Binary pair data (HEOS):
+                  pair                                                             betaT                                                            gammaT                                                                 F                                                          function                                                            BibTeX
+       Nitrogen&Oxygen                                                       0.997190589                                                       0.995157044                                                                 0 ERR: Could not match the parameter [function] for the binary pair                                               Gernert-Thesis-2013
+        Nitrogen&Argon ERR: Could not match the binary pair [7727-37-9,7440-37-1] - orde ERR: Could not match the binary pair [7727-37-9,7440-37-1] - orde ERR: Could not match the binary pair [7727-37-9,7440-37-1] - orde ERR: Could not match the binary pair [7727-37-9,7440-37-1] - orde ERR: Could not match the binary pair [7727-37-9,7440-37-1] - orde
+Nitrogen&CarbonDioxide ERR: Could not match the binary pair [7727-37-9,124-38-9] - order ERR: Could not match the binary pair [7727-37-9,124-38-9] - order ERR: Could not match the binary pair [7727-37-9,124-38-9] - order ERR: Could not match the binary pair [7727-37-9,124-38-9] - order ERR: Could not match the binary pair [7727-37-9,124-38-9] - order
+     Nitrogen&Hydrogen ERR: Could not match the binary pair [7727-37-9,1333-74-0] - orde ERR: Could not match the binary pair [7727-37-9,1333-74-0] - orde ERR: Could not match the binary pair [7727-37-9,1333-74-0] - orde ERR: Could not match the binary pair [7727-37-9,1333-74-0] - orde ERR: Could not match the binary pair [7727-37-9,1333-74-0] - orde
+      Nitrogen&Methane ERR: Could not match the binary pair [7727-37-9,74-82-8] - order  ERR: Could not match the binary pair [7727-37-9,74-82-8] - order  ERR: Could not match the binary pair [7727-37-9,74-82-8] - order  ERR: Could not match the binary pair [7727-37-9,74-82-8] - order  ERR: Could not match the binary pair [7727-37-9,74-82-8] - order 
+       Nitrogen&Helium ERR: Could not match the binary pair [7727-37-9,7440-59-7] - orde ERR: Could not match the binary pair [7727-37-9,7440-59-7] - orde ERR: Could not match the binary pair [7727-37-9,7440-59-7] - orde ERR: Could not match the binary pair [7727-37-9,7440-59-7] - orde ERR: Could not match the binary pair [7727-37-9,7440-59-7] - orde
+          Oxygen&Argon ERR: Could not match the binary pair [7782-44-7,7440-37-1] - orde ERR: Could not match the binary pair [7782-44-7,7440-37-1] - orde ERR: Could not match the binary pair [7782-44-7,7440-37-1] - orde ERR: Could not match the binary pair [7782-44-7,7440-37-1] - orde ERR: Could not match the binary pair [7782-44-7,7440-37-1] - orde
+  Oxygen&CarbonDioxide ERR: Could not match the binary pair [7782-44-7,124-38-9] - order ERR: Could not match the binary pair [7782-44-7,124-38-9] - order ERR: Could not match the binary pair [7782-44-7,124-38-9] - order ERR: Could not match the binary pair [7782-44-7,124-38-9] - order ERR: Could not match the binary pair [7782-44-7,124-38-9] - order
+       Oxygen&Hydrogen ERR: Could not match the binary pair [7782-44-7,1333-74-0] - orde ERR: Could not match the binary pair [7782-44-7,1333-74-0] - orde ERR: Could not match the binary pair [7782-44-7,1333-74-0] - orde ERR: Could not match the binary pair [7782-44-7,1333-74-0] - orde ERR: Could not match the binary pair [7782-44-7,1333-74-0] - orde
+        Oxygen&Methane ERR: Could not match the binary pair [7782-44-7,74-82-8] - order  ERR: Could not match the binary pair [7782-44-7,74-82-8] - order  ERR: Could not match the binary pair [7782-44-7,74-82-8] - order  ERR: Could not match the binary pair [7782-44-7,74-82-8] - order  ERR: Could not match the binary pair [7782-44-7,74-82-8] - order 
+         Oxygen&Helium ERR: Could not match the binary pair [7782-44-7,7440-59-7] - orde ERR: Could not match the binary pair [7782-44-7,7440-59-7] - orde ERR: Could not match the binary pair [7782-44-7,7440-59-7] - orde ERR: Could not match the binary pair [7782-44-7,7440-59-7] - orde ERR: Could not match the binary pair [7782-44-7,7440-59-7] - orde
+   Argon&CarbonDioxide ERR: Could not match the binary pair [7440-37-1,124-38-9] - order ERR: Could not match the binary pair [7440-37-1,124-38-9] - order ERR: Could not match the binary pair [7440-37-1,124-38-9] - order ERR: Could not match the binary pair [7440-37-1,124-38-9] - order ERR: Could not match the binary pair [7440-37-1,124-38-9] - order
+        Argon&Hydrogen ERR: Could not match the binary pair [7440-37-1,1333-74-0] - orde ERR: Could not match the binary pair [7440-37-1,1333-74-0] - orde ERR: Could not match the binary pair [7440-37-1,1333-74-0] - orde ERR: Could not match the binary pair [7440-37-1,1333-74-0] - orde ERR: Could not match the binary pair [7440-37-1,1333-74-0] - orde
+         Argon&Methane ERR: Could not match the binary pair [7440-37-1,74-82-8] - order  ERR: Could not match the binary pair [7440-37-1,74-82-8] - order  ERR: Could not match the binary pair [7440-37-1,74-82-8] - order  ERR: Could not match the binary pair [7440-37-1,74-82-8] - order  ERR: Could not match the binary pair [7440-37-1,74-82-8] - order 
+          Argon&Helium                                                0.9699321047526674                                                             1.113                                                                 1                                                      Helium-Argon                                                Tkaczuk-JPCRD-2020
+CarbonDioxide&Hydrogen                                                       0.942320195                                                       1.782924792                                                                 0 ERR: Could not match the parameter [function] for the binary pair                                                    Kunz-JCED-2012
+ CarbonDioxide&Methane                                                0.9778760530172712                                                       0.975665369                                                                 1                                             Methane-CarbonDioxide                                                    Kunz-JCED-2012
+  CarbonDioxide&Helium                                                        0.76837763                                                       3.207456948                                                                 0 ERR: Could not match the parameter [function] for the binary pair                                                    Kunz-JCED-2012
+      Hydrogen&Methane                                                                 1                                                       1.352643115                                                                 1                                                  Methane-Hydrogen                                                    Kunz-JCED-2012
+       Hydrogen&Helium                                                                 1                                                                 1                                                                 0 ERR: Could not match the parameter [function] for the binary pair                                                    Kunz-JCED-2012
+        Methane&Helium                                                                 1                                                       3.159776855                                                                 0 ERR: Could not match the parameter [function] for the binary pair                                                    Kunz-JCED-2012
+
+PR kij defaults:
+  Nitrogen&Oxygen: kij = 0.0
+  Nitrogen&CarbonDioxide: kij = 0.0
+  Methane&CarbonDioxide: kij = 0.0
+  Hydrogen&Methane: kij = 0.0
+
+Running 1512 flash cases ...
+  hung: HEOS Nitrogen&CarbonDioxide DU 423.15 100.0
+  hung: HEOS Nitrogen&CarbonDioxide DH 423.15 100.0
+  hung: HEOS Nitrogen&CarbonDioxide DU 250.0 50.0
+  hung: HEOS Nitrogen&CarbonDioxide DH 250.0 50.0
+  hung: HEOS Oxygen&CarbonDioxide DU 423.15 100.0
+  hung: HEOS Oxygen&CarbonDioxide DH 423.15 100.0
+  hung: HEOS Oxygen&CarbonDioxide DT 250.0 50.0
+  hung: HEOS Oxygen&CarbonDioxide DU 250.0 50.0
+  hung: HEOS Oxygen&CarbonDioxide DH 250.0 50.0
+  hung: HEOS Argon&CarbonDioxide PH 250.0 50.0
+  hung: HEOS Argon&CarbonDioxide DU 250.0 50.0
+  hung: HEOS CarbonDioxide&Hydrogen DU 423.15 100.0
+  hung: HEOS CarbonDioxide&Hydrogen PH 250.0 50.0
+  hung: HEOS CarbonDioxide&Hydrogen DU 250.0 50.0
+  hung: HEOS CarbonDioxide&Hydrogen DH 250.0 50.0
+  hung: HEOS CarbonDioxide&Methane PH 293.15 241.0
+  hung: HEOS CarbonDioxide&Methane PS 293.15 241.0
+  hung: HEOS CarbonDioxide&Methane DU 423.15 100.0
+  hung: HEOS CarbonDioxide&Methane DH 423.15 100.0
+  hung: HEOS CarbonDioxide&Methane DT 250.0 50.0
+  hung: HEOS CarbonDioxide&Methane DU 250.0 50.0
+  hung: HEOS CarbonDioxide&Methane DH 250.0 50.0
+  hung: HEOS CarbonDioxide&Helium DU 293.15 241.0
+  hung: HEOS CarbonDioxide&Helium DH 293.15 241.0
+  hung: HEOS CarbonDioxide&Nitrogen DT 250.0 50.0
+  hung: HEOS CarbonDioxide&Nitrogen DU 250.0 50.0
+
+Number of the 4 test states (of 4) each input pair succeeded:
+pair                            DH  DT  DU  PH  PS  PT
+backend fluid                                         
+HEOS    Air                      4   4   4   4   4   4
+        Argon                    4   4   4   4   4   4
+        Argon&CarbonDioxide      3   4   3   3   3   4
+        Argon&Helium             4   4   4   4   4   4
+        Argon&Hydrogen           4   4   4   4   4   4
+        Argon&Methane            4   4   4   4   4   4
+        CarbonDioxide            4   4   4   4   4   4
+        CarbonDioxide&Helium     3   4   3   4   4   4
+        CarbonDioxide&Hydrogen   3   4   2   3   4   4
+        CarbonDioxide&Methane    2   3   2   2   2   4
+        CarbonDioxide&Nitrogen   3   3   3   4   4   4
+        Helium                   4   4   4   4   4   4
+        Hydrogen                 4   4   4   4   4   4
+        Hydrogen&Helium          4   4   4   4   4   4
+        Hydrogen&Methane         4   4   4   4   4   4
+        Methane                  4   4   4   4   4   4
+        Methane&Helium           4   4   4   2   2   4
+        Nitrogen                 4   4   4   4   4   4
+        Nitrogen&Argon           4   4   4   4   4   4
+        Nitrogen&CarbonDioxide   2   4   2   4   4   4
+        Nitrogen&Helium          4   4   4   4   4   4
+        Nitrogen&Hydrogen        4   4   4   4   4   4
+        Nitrogen&Methane         4   4   4   4   4   4
+        Nitrogen&Oxygen          8   8   8   8   8   8
+        Nitrogen&Oxygen&Argon    4   4   4   4   4   4
+        Oxygen                   4   4   4   4   4   4
+        Oxygen&Argon             4   4   4   4   4   4
+        Oxygen&CarbonDioxide     2   3   2   4   3   4
+        Oxygen&Helium            4   4   4   4   4   4
+        Oxygen&Hydrogen          4   4   4   4   4   4
+        Oxygen&Methane           4   4   4   4   4   4
+PR      Argon                    3   3   3   0   0   3
+        Argon&CarbonDioxide      4   4   4   4   4   4
+        Argon&Helium             4   4   4   4   4   4
+        Argon&Hydrogen           4   4   4   4   4   4
+        Argon&Methane            4   4   4   4   4   4
+        CarbonDioxide            1   4   1   0   0   4
+        CarbonDioxide&Helium     4   4   4   4   4   4
+        CarbonDioxide&Hydrogen   4   4   4   4   4   4
+        CarbonDioxide&Methane    4   4   4   4   4   4
+        CarbonDioxide&Nitrogen   4   4   4   4   4   4
+        Helium                   0   1   0   0   0   1
+        Hydrogen                 1   1   1   0   0   1
+        Hydrogen&Helium          3   4   3   3   3   4
+        Hydrogen&Methane         4   4   4   4   4   4
+        Methane                  4   4   4   0   0   4
+        Methane&Helium           4   4   4   4   4   4
+        Nitrogen                 2   2   2   0   0   2
+        Nitrogen&Argon           4   4   4   4   4   4
+        Nitrogen&CarbonDioxide   4   4   4   4   4   4
+        Nitrogen&Helium          4   4   4   4   4   4
+        Nitrogen&Hydrogen        4   4   4   4   4   4
+        Nitrogen&Methane         4   4   4   4   4   4
+        Nitrogen&Oxygen          8   8   8   8   8   8
+        Nitrogen&Oxygen&Argon    4   4   4   4   4   4
+        Oxygen                   3   3   3   0   0   3
+        Oxygen&Argon             4   4   4   4   4   4
+        Oxygen&CarbonDioxide     4   4   4   4   4   4
+        Oxygen&Helium            4   4   4   4   4   4
+        Oxygen&Hydrogen          4   4   4   4   4   4
+        Oxygen&Methane           4   4   4   4   4   4
+
+Distinct error messages:
+  [HEOS DH] HUNG > 20 s (killed)
+  [HEOS DH] inner P-sweep failed during T-sweep
+  [HEOS DH] HSU_D_flash for mixture did not converge to the specification: caloric residual 167.076 (target Hmolar=7319.64), density
+  [HEOS DT] HUNG > 20 s (killed)
+  [HEOS DU] HUNG > 20 s (killed)
+  [HEOS PH] HUNG > 20 s (killed)
+  [HEOS PH] HSU_P_flash for mixture failed with Tmin=153.643, Tmax=1312.5, p=5e+06: solver_rho_Tp was unable to find a solution for 
+  [HEOS PH] HSU_P_flash for mixture did not converge to the specification: residual 2408.59 (target 10271) at T=376.04 K, p=101325 P
+  [HEOS PH] HSU_P_flash for mixture did not converge to the specification: residual 3750.7 (target 8828.11) at T=376.04 K, p=5e+06 P
+  [HEOS PS] HSU_P_flash for mixture did not converge to the specification: residual 3.42863 (target 122.123) at T=250 K, p=5e+06 Pa 
+  [HEOS PS] HSU_P_flash for mixture did not converge to the specification: residual -0.951876 (target 97.9889) at T=249.141 K, p=5e+
+  [HEOS PS] HSU_P_flash for mixture did not converge to the specification: residual -0.000521763 (target 70.6498) at T=250 K, p=5e+0
+  [HEOS PS] HUNG > 20 s (killed)
+  [HEOS PS] HSU_P_flash for mixture did not converge to the specification: residual 7.22599 (target 114.94) at T=376.04 K, p=101325 
+  [PR DH] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+  [PR DH] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 41.8155
+  [PR DH] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 22324.1
+  [PR DH] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 24760.5
+  [PR DH] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 41.5648
+  [PR DT] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+  [PR DU] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+  [PR DU] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 41.8155
+  [PR DU] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 22324.1
+  [PR DU] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 24760.5
+  [PR DU] calc_alpha0_deriv_nocache returned invalid number with inputs nTau: 1, nDelta: 0, tau: 0, delta: 41.5648
+  [PR PH] type not set
+  [PR PH] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+  [PR PH] unable to solve 1phase PY flash with Tmin=37.8566, Tmax=1892.88 due to error: Cubic has three roots, but phase not impos
+  [PR PH] unable to solve 1phase PY flash with Tmin=46.3733, Tmax=2318.72 due to error: Cubic has three roots, but phase not impos
+  [PR PH] unable to solve 1phase PY flash with Tmin=45.2051, Tmax=2260.31 due to error: Cubic has three roots, but phase not impos
+  [PR PS] type not set
+  [PR PS] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+  [PR PS] unable to solve 1phase PY flash with Tmin=37.8566, Tmax=1892.88 due to error: Cubic has three roots, but phase not impos
+  [PR PS] unable to solve 1phase PY flash with Tmin=46.3733, Tmax=2318.72 due to error: Cubic has three roots, but phase not impos
+  [PR PS] unable to solve 1phase PY flash with Tmin=45.2051, Tmax=2260.31 due to error: Cubic has three roots, but phase not impos
+  [PR PT] PT ref failed: Cubic has three roots, but phase not imposed and guess density not provided
+
+Median time per call (us):
+pair         DH      DT      DU       PH       PS      PT
+backend                                                  
+HEOS     2798.1  2980.0  2816.5  40279.7  53603.3  3676.3
+PR        229.8   215.0   238.7   3011.9   3344.0   234.1
+
+Max |T error| (K) of successful round trips:
+pair               DH   DT            DU            PH            PS   PT
+backend                                                                  
+HEOS     8.680229e-08  0.0  2.118185e-07  1.471021e+01  2.390369e-07  0.0
+PR       8.299139e-12  0.0  3.220748e-10  2.381739e-11  2.856950e-10  0.0

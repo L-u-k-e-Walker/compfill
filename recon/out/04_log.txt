@@ -1,0 +1,49 @@
+=== a. does a failed / successful flash clear the imposed phase? ===
+  ('PR', 'Nitrogen') ('ok', ['PH ok T=300.000', 'PT after: ok, 1 us'])
+  ('HEOS', 'Nitrogen&Oxygen&Argon') ('ok', ['PH ok T=300.000', 'PT after: ok, 42 us'])
+
+=== b. PR pure fluids, fresh state per call ===
+  Nitrogen      T= 350.0 P=   1.0  Z_HEOS=1.00012  PR: {'none': 'ERR ValueError: Unable to find gaseous densi', 'gas': 0.99994, 'sc_gas': 0.99994, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Nitrogen      T= 293.1 P= 241.0  Z_HEOS=1.08452  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.04826, 'sc_gas': 1.04826, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Nitrogen      T= 450.0 P= 450.0  Z_HEOS=1.26642  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.20888, 'sc_gas': 1.20888, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Nitrogen      T= 250.0 P=  50.0  Z_HEOS=0.96896  PR: {'none': 0.95529, 'gas': 0.95529, 'sc_gas': 0.95529, 'sc': 0.95529}
+  Hydrogen      T= 350.0 P=   1.0  Z_HEOS=1.00053  PR: {'none': 1.00029, 'gas': 1.00029, 'sc_gas': 1.00029, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Hydrogen      T= 293.1 P= 241.0  Z_HEOS=1.15158  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.10378, 'sc_gas': 1.10378, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Hydrogen      T= 450.0 P= 450.0  Z_HEOS=1.19538  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.15786, 'sc_gas': 1.15786, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Hydrogen      T= 250.0 P=  50.0  Z_HEOS=1.03279  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.01476, 'sc_gas': 1.01476, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Helium        T= 350.0 P=   1.0  Z_HEOS=1.00040  PR: {'none': 1.00015, 'gas': 1.00015, 'sc_gas': 1.00015, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Helium        T= 293.1 P= 241.0  Z_HEOS=1.11419  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.07556, 'sc_gas': 1.07556, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Helium        T= 450.0 P= 450.0  Z_HEOS=1.12983  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.10746, 'sc_gas': 1.10746, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  Helium        T= 250.0 P=  50.0  Z_HEOS=1.02877  PR: {'none': 'ERR ValueError: Cubic has three roots, but p', 'gas': 1.01055, 'sc_gas': 1.01055, 'sc': 'ERR ValueError: Specified phase is invalid'}
+  CarbonDioxide T= 350.0 P=   1.0  Z_HEOS=0.99706  PR: {'none': 0.99666, 'gas': 0.99666, 'sc_gas': 0.99666, 'sc': 0.99666}
+  CarbonDioxide T= 293.1 P= 241.0  Z_HEOS=0.45388  PR: {'none': 0.44291, 'gas': 0.44291, 'sc_gas': 0.44291, 'sc': 0.44291}
+  CarbonDioxide T= 450.0 P= 450.0  Z_HEOS=0.90075  PR: {'none': 0.90908, 'gas': 0.90908, 'sc_gas': 0.90908, 'sc': 0.90908}
+  CarbonDioxide T= 250.0 P=  50.0  Z_HEOS=0.09998  PR: {'none': 0.09715, 'gas': 0.09715, 'sc_gas': 0.09715, 'sc': 0.09715}
+
+=== c. dense CO2/N2 90/10 ===
+  T=350.0 P=241.0: ('ok', {'free': ('liquid', 13711.07, 15772.1, '14.7 ms'), 'gas': (13711.07, 15772.1), 'sc_gas': (13711.07, 15772.1), 'liquid': (13711.07, 15772.1), 'sc_liq': (13711.07, 15772.1)})
+  T=293.15 P=241.0: ('ok', {'free': ('liquid', 20224.41, 10538.63, '35.7 ms'), 'gas': (20224.41, 10538.63), 'sc_gas': (20224.41, 10538.63), 'liquid': (20224.41, 10538.63), 'sc_liq': (20224.41, 10538.63)})
+  T=250.0 P=241.0: ('ok', {'free': ('liquid', 24267.6, 6987.2, '6.2 ms'), 'gas': (24267.6, 6987.2), 'sc_gas': (24267.6, 6987.2), 'liquid': (24267.6, 6987.2), 'sc_liq': (24267.6, 6987.2)})
+  T=450.0 P=241.0: ('ok', {'free': ('gas', 7465.64, 23350.4, '14.7 ms'), 'gas': (7465.64, 23350.4), 'sc_gas': (7465.64, 23350.4), 'liquid': (7465.64, 23350.4), 'sc_liq': (7465.64, 23350.4)})
+  T=350.0 P=450.0: ('ok', {'free': ('liquid', 18499.66, 14634.23, '18.7 ms'), 'gas': (18499.66, 14634.23), 'sc_gas': (18499.66, 14634.23), 'liquid': (18499.66, 14634.23), 'sc_liq': (18499.66, 14634.23)})
+  T=320.0 P=100.0: ('ok', {'free': ('gas', 6619.69, 17132.39, '7.3 ms'), 'gas': (6619.69, 17132.39), 'sc_gas': (6619.69, 17132.39), 'liquid': (6619.69, 17132.39), 'sc_liq': (6619.69, 17132.39)})
+  local-bracket PH T=350.0 P=241.0 phase=free: ('ok', {'T_found': 350.0, 'err': 1.1368683772161603e-13, 'expansions': 5})
+  local-bracket PH T=350.0 P=241.0 phase=gas: ('error', 'ValueError: solver_rho_Tp was unable to find a solution for T=   339.528, p=  2.41e+07, with guess value    13461.8 with error: The molar density of -81560.125928 mol/m3 is below the minimum of 0.000000 mol/m3')
+  local-bracket PH T=293.15 P=241.0 phase=free: ('ok', {'T_found': 293.15, 'err': 9.094947017729282e-13, 'expansions': 5})
+  local-bracket PH T=293.15 P=241.0 phase=gas: ('error', 'ValueError: solver_rho_Tp was unable to find a solution for T=   329.204, p=  2.41e+07, with guess value    14576.9 with error: The molar density of -14500.854289 mol/m3 is below the minimum of 0.000000 mol/m3')
+  local-bracket PH T=450.0 P=241.0 phase=free: ('ok', {'T_found': 450.0, 'err': 9.15179043659009e-12, 'expansions': 5})
+  local-bracket PH T=450.0 P=241.0 phase=gas: ('ok', {'T_found': 450.0, 'err': 9.094947017729282e-12, 'expansions': 5})
+
+=== d. N2/H2 50/50 warm states, unimposed PT ===
+  T=300.0 P=50.0: ('ok', ('gas', -1.0))
+  T=500.0 P=50.0: ('ok', ('gas', -1.0))
+  T=900.0 P=300.0: ('ok', ('gas', -1.0))
+  T=80.0 P=50.0: ('ok', ('twophase', 0.515))
+
+=== e. unimposed PT on CO2/N2 90/10 below Tc(CO2) ===
+  T=300.0 P=10.0: ('ok', ('gas', -1.0, '7.5 ms'))
+  T=290.0 P=30.0: ('ok', ('gas', -1.0, '19.6 ms'))
+  T=280.0 P=45.0: ('ok', ('gas', -1.0, '13.4 ms'))
+  T=293.15 P=70.0: ('ok', ('gas', -1.0, '179.7 ms'))
+  T=293.15 P=100.0: ('ok', ('liquid', -1.0, '16.5 ms'))
+  T=293.15 P=50.0: ('ok', ('gas', -1.0, '15.4 ms'))
