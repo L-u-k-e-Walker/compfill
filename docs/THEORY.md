@@ -1,6 +1,6 @@
 # THEORY — compfill
 
-Status: **draft for GATE 0** (2026-11-29). No code exists yet. Every equation here gets a
+Status: **approved at GATE 0** (2026-11-29; decisions in section 12). Every equation here gets a
 planned function name (section 11), and the tests in section 10 check them.
 Evidence for the property choices is in `docs/RECON.md`.
 
@@ -220,7 +220,7 @@ a backend but must never be mixed across backends.
 
 **Note for Gate 1**: "241 bar (3,500 psig)" is ambiguous.
 - 3,500 psig = 3,514.7 psia = 242.33 bar(a) = 241.32 bar(g).
-- I will use **3,500 psig = 242.33 bar absolute** unless you say otherwise.
+- **Decided**: 3,500 psig = 242.33 bar absolute.
 
 ### 3.2 Standard volumetric flow (SLPM, SCFM, Nm³/h)
 
@@ -232,7 +232,7 @@ mass flow it implies.
 
 $$\dot m = \rho_{ref}\,\dot V_{std},\qquad \rho_{ref} = \rho(P_{ref}, T_{ref})$$
 
-Two choices for $\rho_{ref}$ (**decision needed**, section 12):
+Two possible choices for $\rho_{ref}$ (**decided: (a) real-gas**):
 - **(a) real-gas** density from the chosen backend at $(P_{ref}, T_{ref})$.
 - **(b) ideal-gas** $\rho_{ref} = P_{ref} M/(R_u T_{ref})$.
 
@@ -250,7 +250,7 @@ Presets (RECON §6 for sources):
 | `US_60F` | 15.56 °C (60 °F) | 101.325 kPa | CGA S-1.2-1980 §2.10 "free air" read (14.7 psia, 60 °F) |
 | custom | any | any | user |
 
-**Proposed default: `normal_DIN1343` (0 °C, 1 atm)**, printed with every result. The same
+**Default (decided): `CGA_US` (21.11 °C = 70 °F, 101.325 kPa)**, printed with every result. The same
 conversion gives the final stored amount as a standard volume (section 9).
 
 Function: `units.std_to_mass_flow`, `units.mass_to_std_volume`.
@@ -394,7 +394,7 @@ Note on "train isentropic efficiency":
   stage values.
 - The other common reading, a single isentropic compression from $P_{in}$ to $P_{out}$
   divided by the actual work, is not used: with intercooling it can exceed 1, because
-  intercooling beats a single adiabatic compression. **Decision needed**, section 12.
+  intercooling beats a single adiabatic compression. **Decided**: the work-weighted stage average.
 
 ---
 
@@ -695,23 +695,13 @@ number came from ("cited: Woodfield 2008", "assumed", "user").
 
 ---
 
-## 12. Decisions I need from you at GATE 0
+## 12. Decisions taken at GATE 0 (2026-11-29)
 
-1. **Standard volume basis** (3.2): real-gas density at the reference state (my proposal,
-   "the volume it would really occupy"), or ideal-gas molar volume?
-2. **Default reference conditions** (3.2): 0 °C / 1 atm (DIN 1343 "normal"; my proposal) or another preset?
-3. **"Train isentropic efficiency"** (4.5): work-weighted stage average (my proposal), or the
-   single-compression definition (can exceed 1)? Or report both, clearly labelled?
-4. **Gate 1 target** (3.1): 3,500 psig = 242.33 bar absolute (my proposal), or 241 bar absolute as written?
-5. **Assumed defaults** I picked with no source:
-   - cooler pressure drop 1 % per cooler;
-   - $T_{lim}$ = 150 °C (your example);
-   - $r_{max}$ = 4;
-   - orifice $C_d$ = 0.8;
-   - L/D = 3;
-   - $T_{guard}$ margin 10 K;
-   - ambient 20 °C.
-
-   Change any?
-6. **Ratio schedule during a mode-A fill** (6.2): equal ratios at every instant (my proposal,
-   matching the mission), with the fixed-displacement behaviour left for Phase 5?
+| # | Question | Decision |
+|---|---|---|
+| 1 | standard volume basis | real-gas density at the reference state |
+| 2 | default reference conditions | 21.11 °C (70 °F), 101.325 kPa (`CGA_US`) |
+| 3 | train isentropic efficiency | work-weighted average of the stages |
+| 4 | Gate 1 target | 3,500 psig = 242.33 bar absolute |
+| 5 | assumed defaults | accepted: cooler drop 1 %, $T_{lim}$ 150 °C, $r_{max}$ 4, $C_d$ 0.8, L/D 3, guard margin 10 K, ambient 20 °C |
+| 6 | ratio schedule in mode A | equal ratios at every instant; fixed-displacement behaviour deferred to Phase 5 |

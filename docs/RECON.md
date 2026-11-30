@@ -229,14 +229,59 @@ mass is therefore labelled "assumed".
   PR is the thermodynamic backend, and will say so.
 - CoolProp's mixture transport model was not checked against data (not needed for Phase 1).
 
-## 9. Independent published real-gas example (verification test 6): still open
+## 9. Independent published real-gas example (verification test 6)
 
-Searched; nothing usable read yet:
-- Woodfield 2008 has measured gas temperatures only as plots, for a 1-D wall model.
+**Chosen candidate (2026-11-29): Johnson, Bozinoski, Ye, Sartor, Zheng, Yang (2015),
+"Thermal model development and validation for rapid filling of high pressure hydrogen
+tanks", Int. J. Hydrogen Energy 40, doi:10.1016/j.ijhydene.2015.05.157.**
+- Report SAND-2015-2535J. The accepted manuscript is open at osti.gov/servlets/purl/1235303;
+  read in full.
+
+Setup (Sandia measurements):
+- 36.9 L Type IV tank: 3.8 mm HDPE liner, 23.5 mm CFRP wrap, length 905 mm, diameter 319 mm.
+- Room held at 23 °C.
+- Linear pressure ramps; mass flow measured with a Coriolis meter.
+
+Table 1 (fill conditions) and Table 2 (results):
+
+| Case | P0 MPa | P_final MPa | fill time s | T0 °C | avg inlet T °C | initial mass g | filled mass g | total mass g | max gas T °C |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.14 | 13.79 | 45 | 23.5 | 23.4 | 5.5 | 307.2 | 312.7 | 87 |
+| 2 | 0.17 | 13.79 | 90 | 23.2 | 24.9 | 5.3 | 324.7 | 330.0 | 72 |
+| 3 | 0.14 | 13.79 | 90 (three steps) | 24.8 | 28.8 | 5.2 | 323.5 | 328.7 | 77 |
+| 4 | 2.02 | 13.79 | 90 | 24.9 | 20.5 | 59.8 | 276.1 | 335.9 | 65 |
+| 5 | 4.99 | 13.79 | 90 | 27.9 | 20.3 | 143.0 | 196.8 | 339.8 | 60 |
+
+- Their 1-D model fitted the convection constants: Nu_forced = 0.6 Re^0.632, Nu_free = 0.3 Ra^(1/3),
+  combined as (h_f^4 + h_n^4)^(1/4).
+- **Wall material properties are not given.** A lumped-wall run therefore needs an assumed
+  liner/CFRP heat capacity; the test will bracket the measurement between the adiabatic result
+  and the lumped-wall result.
+
+How it maps to compfill:
+- Inlet gas at measured T and tank pressure is exactly mode A's
+  $h_{in} = h(P, T_{ac})$, with $T_{ac}$ = avg inlet T and mass flow = filled mass / fill time.
+- Checks planned:
+  - (a) the initial masses vs EOS. A hand ideal-gas estimate matches Cases 4–5 within about 1 %;
+    Case 1 does not (4.2 g estimated vs 5.5 g reported), to be examined;
+  - (b) end-of-fill T from EOS at (total mass / V, 13.79 MPa) vs measured max gas T;
+  - (c) a full fill run, adiabatic and with a lumped wall, compared with the measured max T.
+
+Other leads:
 - An open-access real-gas adiabatic H2 fill paper (Advances in Mechanical Engineering 2020,
-  doi:10.1177/1687814020971920) returned HTTP 403, both direct and via DOAJ.
-- Lugo-Méndez et al. 2021, *Entropy* 23(3) 351 (mdpi.com/1099-4300/23/3/351; interstage
-  pressures with intercooler pressure drops) is ideal-gas theory, useful for the equal-ratio
-  discussion. Seen in search results only, **not read yet**.
-
-Plan: look again in Phase 2. The user may be able to supply a paper or textbook example.
+  doi:10.1177/1687814020971920) returned HTTP 403 to automated fetches. The user may fetch it.
+- Monde, Mitsutake, Woodfield, Maruyama (2007), "Characteristics of heat transfer and
+  temperature rise of hydrogen during rapid hydrogen filling at high pressure", Heat Transfer –
+  Asian Research 36, 13–27 (cited as ref. 5 in Woodfield 2007). It uses a stainless vessel with a
+  simple thermodynamic model, which suits a lumped wall. Not read; DOI not found.
+- Woodfield 2008 has measured gas temperatures only as plots.
+- Lugo-Méndez, Lopez-Arenas, Torres-Aldaco, Torres-González, Sales-Cruz, Lugo-Leyte (2021),
+  "Interstage Pressures of a Multistage Compressor with Intercooling", Entropy 23(3) 351,
+  doi:10.3390/e23030351 (PMC7999236, CC BY). Read via PMC; equations were partly garbled in
+  extraction.
+  - Ideal gas with constant c_p; stage efficiencies may differ.
+  - Its Eq. (7), with equal efficiencies, equal suction temperatures and equal fractional
+    intercooler drops, gives equal stage ratios. This supports THEORY 4.1.
+  - Its no-loss result (Eq. 11) is the geometric mean of the pressures.
+  - Its field case (two-stage natural-gas compressor vs Aspen-Hysys PR) lacks efficiencies and
+    pressure-drop values, so it cannot serve as a check.
