@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compfill"
+version = "0.1.0"
+description = "Multistage compression and high-pressure tank fill simulator (real-gas, CoolProp)"
+requires-python = ">=3.12"
+dependencies = ["CoolProp>=8.0", "numpy", "scipy", "pandas", "matplotlib", "plotly", "streamlit", "PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

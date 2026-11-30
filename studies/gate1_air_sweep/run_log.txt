@@ -1,0 +1,48 @@
+air (HEOS pseudo-pure), 1.01325 bar, 20.00 °C -> 242.3298 bar a
+flow 100 SLPM at CGA_US: 21.11 °C, 101.325 kPa (US industrial gases, 70 °F and 14.696 psia; CGA Handbook of Compressed Gases as cited by Wikipedia 'Standard cubic foot' (secondary)) -> 2.0000 g/s
+spec: {'N': 3, 'eta': 0.75, 'eta_mode': 'isentropic', 'eta_mech': 0.95, 'eta_motor': 0.92, 'T_ic': 303.15, 'T_ac': 303.15, 'f_drop': 0.01, 'ratios': None, 'T_lim': 423.15, 'r_max': 4.0}
+  eta: assumed (typical-order value, no source)
+  eta_mech: assumed
+  eta_motor: assumed
+  T_ic: assumed (30 °C)
+  T_ac: assumed (30 °C)
+  f_drop: assumed, approved at Gate 0 (1 % per cooler)
+  T_lim: assumed, approved at Gate 0 (150 °C)
+  r_max: assumed, approved at Gate 0 (4.0)
+
+auto mode: N = 7 (T_lim 150 °C, r_max 4.0)
+optimal ratios at N = 7: [2.509, 2.227, 2.218, 2.2, 2.166, 2.111, 2.058] (equal: 2.209); shaft work saving 0.070 %
+
+backend  N    ratio  T_d_max_C  spec_elec_kWh_kg  spec_elec_kWh_per_std_m3  eta_iso_shaft  eta_iso_elec  meets_T_lim  meets_r_max
+   HEOS  1 241.5766  1310.7645            0.4663                    0.5595         0.3133        0.2738        False        False
+   HEOS  2  15.6210   499.7968            0.3082                    0.3699         0.4739        0.4141        False        False
+   HEOS  3   6.2699   307.9776            0.2685                    0.3222         0.5440        0.4754        False        False
+   HEOS  4   3.9723   225.6052            0.2509                    0.3010         0.5823        0.5089        False         True
+   HEOS  5   3.0207   180.2758            0.2410                    0.2892         0.6060        0.5297        False         True
+   HEOS  6   2.5166   152.1179            0.2348                    0.2818         0.6220        0.5436        False         True
+   HEOS  7   2.2089   132.8932            0.2306                    0.2767         0.6333        0.5535         True         True
+   HEOS  8   2.0031   118.8583            0.2276                    0.2732         0.6417        0.5608         True         True
+     PR  1 241.5766  1307.5540            0.4645                    0.5574         0.3124        0.2730        False        False
+     PR  2  15.6210   496.8842            0.3068                    0.3682         0.4729        0.4133        False        False
+     PR  3   6.2699   305.2380            0.2671                    0.3206         0.5431        0.4747        False        False
+     PR  4   3.9723   223.6994            0.2495                    0.2994         0.5816        0.5083        False         True
+     PR  5   3.0207   179.3412            0.2397                    0.2876         0.6054        0.5291        False         True
+     PR  6   2.5166   151.4746            0.2335                    0.2802         0.6215        0.5432        False         True
+     PR  7   2.2089   132.3814            0.2293                    0.2751         0.6328        0.5531         True         True
+     PR  8   2.0031   118.5120            0.2263                    0.2715         0.6412        0.5604         True         True
+  ideal  1 241.5766  1504.3360            0.4739                    0.5686         0.3091        0.2702        False        False
+  ideal  2  15.6210   512.4042            0.3029                    0.3635         0.4836        0.4226        False        False
+  ideal  3   6.2699   308.8215            0.2641                    0.3169         0.5547        0.4848        False        False
+  ideal  4   3.9723   225.2966            0.2473                    0.2968         0.5923        0.5176        False         True
+  ideal  5   3.0207   180.1679            0.2381                    0.2857         0.6152        0.5377        False         True
+  ideal  6   2.5166   151.9857            0.2324                    0.2788         0.6304        0.5510        False         True
+  ideal  7   2.2089   132.7370            0.2285                    0.2742         0.6411        0.5603         True         True
+  ideal  8   2.0031   118.7640            0.2258                    0.2709         0.6488        0.5671         True         True
+
+ eta_s  N_auto  T_d_max_C  spec_elec_kWh_kg  eta_iso_elec
+  0.65       7   147.9141            0.2661        0.4797
+  0.70       7   139.7534            0.2471        0.5166
+  0.75       7   132.8932            0.2306        0.5535
+  0.80       6   144.9484            0.2201        0.5799
+  0.85       6   138.6529            0.2072        0.6161
+  0.90       6   133.2212            0.1957        0.6524
