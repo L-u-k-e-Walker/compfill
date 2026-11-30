@@ -51,8 +51,8 @@ def main():
           report.markdown(res, "Fill to 3,500 psig end-of-fill pressure, then settle")]
     res.series.to_csv(HERE / "history.csv", index=False)
     report.plot_history(res, HERE / "history.png")
-    report.plot_stages(res, HERE / "stages.png")
-    report.plot_ts(res, HERE / "ts.png")
+    report.plot_stages(res.train_end, case.supply.spec_run.T_lim, HERE / "stages.png")
+    report.plot_ts(res.train_end, case.fluid, HERE / "ts.png")
     report.plot_sankey(res, HERE / "sankey.png")
 
     case2 = make_case()

@@ -1,0 +1,34 @@
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Air to 3,500 psig settled, 50 L steel cylinder, 300 SLPM  (mode A, air, HEOS)
+  fill time                                                  37.7343 min
+  final mass                                                 13.6447 kg
+  final mass as standard volume (CGA_US)                     11.3705 m³
+  mass added                                                 13.5845 kg
+  end-of-fill pressure                                       4174.82 psig
+  end-of-fill gas temperature                                57.8303 °C
+  end-of-fill Z                                              1.11411 –
+  end-of-fill wall temperature                               56.5727 °C
+  settled pressure (fully cooled to ambient)                 3500 psig
+  pressure at end of settle phase                            3501.79 psig
+  gas temperature at end of settle phase                     20.1 °C
+  settle time                                                16.7271 h
+  number of stages                                           7 (auto at design pressure 288.9 bar)
+  hottest stage discharge during fill                        136.539 °C
+  discharge limit                                            150 °C
+  compressor shaft energy                                    2.22977 kWh
+  compressor electric energy                                 2.55122 kWh
+  specific electric energy                                   0.187804 kWh/kg
+  specific electric energy per standard m³ (CGA_US)          0.225367 kWh/m³
+  heat rejected in intercoolers                              1.91357 kWh
+  heat rejected in aftercooler                               0.363479 kWh
+  motor and mechanical losses                                0.321454 kWh
+  train isentropic efficiency (fill average)                 0.75 –
+  overall isothermal efficiency, shaft (fill average)        0.643723 –
+  overall isothermal efficiency, electric (fill average)     0.562614 –
+  mechanical × motor efficiency                              0.874 –
+  heat from gas into wall during fill                        0.33219 kWh
+  heat from wall to ambient during fill                      0.046314 kWh
+  heat from wall to ambient, fill + settle                   0.440472 kWh
+  energy balance residual                                    0 (of electric energy)
+  mass balance residual                                      0 –
+wrote 9 files to examples/air_3500psig/output/

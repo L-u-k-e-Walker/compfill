@@ -124,3 +124,45 @@
   - Overfill: 288.9 bar end-of-fill.
   - 0.181 kWh/kg.
   - **Stopped at GATE 2.**
+
+## 2026-11-29 — Gate 2 approved; Phase 3 (CLI, YAML cases, Streamlit app)
+- `phase-2` merged to `main`; branch `phase-3`.
+- New modules:
+  - `case.py`: YAML → Case. Every dimensional input needs a unit; a bare number for a pressure
+    is an error, not a guess. DEFAULTS carry their sources and every input is logged with its
+    source.
+  - `runner.py`: run, summary, Markdown report, write outputs.
+  - `cli.py`: `compfill run | validate | sweep | examples | app`. Console entry point added
+    to pyproject.
+  - `plots.py`: plotly figures, including a three-level Sankey built on the identity
+    E_shaft = Q_ic + Q_ac − Q_aw + ΔU_wall + S.
+  - `report.py`: output units (psig, °F, ...); stage and T–s plots now take a train result,
+    so steady-state runs get them too.
+- App `app/streamlit_app.py`:
+  - widget keys include example and unit, so switching either gives correctly converted
+    defaults;
+  - runs cached by case JSON (cache_resource; results hold CoolProp objects that cannot be
+    pickled);
+  - YAML download of the current case.
+  - Tested headlessly with streamlit AppTest (all examples; unit switch gives the same
+    result; the CO2 stop is shown as a message). The real server started and answered
+    health 200.
+- Examples, each in its own folder with outputs:
+  - `air_3500psig` (overfill, psig);
+  - `air_train_sweep`;
+  - `n2_cascade` (mode B orifice);
+  - `nitrox32_scuba` (N2/O2 mixture);
+  - `co2_gas_fill`;
+  - `co2_condenses` (expected stop);
+  - `h2_350bar` (Type 3, wall masses derived from Woodfield 2008 vessel A).
+- Surprise: my first `co2_condenses` (65 bar end-of-fill) did NOT condense. Its density is
+  174 kg/m³ against 194 kg/m³ for saturated vapour at 20 °C, so it settles to 55.2 bar as gas.
+  The code was right and my expectation wrong. Retargeted to 75 bar, which stops in the settle
+  phase at 61.4 bar / 23 °C. The example comment explains the density criterion.
+- Fixed: the isothermal-reference warning no longer says "stops here" (nothing stops); phase
+  stops name the phase (fill/settle).
+- Mistake: an inline `pkill -f` whose pattern was in the same shell command killed its own
+  shell, breaking the CLAUDE.md rule. The server was stopped afterwards by PID.
+- Tests: 77 pass (~30 s): case parsing, every example builds, CLI outputs and clean error
+  exit, sweep, YAML reproduces the Gate 2 overfill (288.86 bar), app tests.
+- **Stopped at GATE 3.**

@@ -1,0 +1,34 @@
+Ignoring fixed y limits to fulfill fixed data aspect with adjustable data limits.
+Nitrox 32 to 232 bar, 11.1 L aluminium cylinder  (mode A, N2 68%/O2 32%, HEOS)
+  fill time                                                  22.5684 min
+  final mass                                                 2.75206 kg
+  final mass as standard volume (CGA_US)                     2.26798 m³
+  mass added                                                 2.73854 kg
+  end-of-fill pressure                                       232 bar a
+  end-of-fill gas temperature                                40.0616 °C
+  end-of-fill Z                                              1.0524 –
+  end-of-fill wall temperature                               38.7628 °C
+  settled pressure (fully cooled to ambient)                 210.899 bar a
+  pressure at end of settle phase                            211.004 bar a
+  gas temperature at end of settle phase                     20.1 °C
+  settle time                                                15.2418 h
+  number of stages                                           7 (auto at design pressure 232 bar)
+  hottest stage discharge during fill                        131.507 °C
+  discharge limit                                            150 °C
+  compressor shaft energy                                    0.42676 kWh
+  compressor electric energy                                 0.488284 kWh
+  specific electric energy                                   0.178301 kWh/kg
+  specific electric energy per standard m³ (CGA_US)          0.216358 kWh/m³
+  heat rejected in intercoolers                              0.365887 kWh
+  heat rejected in aftercooler                               0.0689754 kWh
+  motor and mechanical losses                                0.0615238 kWh
+  train isentropic efficiency (fill average)                 0.75 –
+  overall isothermal efficiency, shaft (fill average)        0.646216 –
+  overall isothermal efficiency, electric (fill average)     0.564792 –
+  mechanical × motor efficiency                              0.874 –
+  heat from gas into wall during fill                        0.07483 kWh
+  heat from wall to ambient during fill                      0.00522013 kWh
+  heat from wall to ambient, fill + settle                   0.0859592 kWh
+  energy balance residual                                    -2.38417e-15 (of electric energy)
+  mass balance residual                                      0 –
+wrote 7 files to examples/nitrox32_scuba/output/

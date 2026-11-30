@@ -9,6 +9,9 @@ description = "Multistage compression and high-pressure tank fill simulator (rea
 requires-python = ">=3.12"
 dependencies = ["CoolProp>=8.0", "numpy", "scipy", "pandas", "matplotlib", "plotly", "streamlit", "PyYAML"]
 
+[project.scripts]
+compfill = "compfill.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

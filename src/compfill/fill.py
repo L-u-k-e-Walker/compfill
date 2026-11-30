@@ -406,7 +406,7 @@ def _sample(case, sol, t0, t1, phase, gas_of, sup):
     for k, t in enumerate(ts):
         y = sol.sol(t)
         g = gas_of(y[M], y[U])
-        g, w = fluid.check_phase(g, f"tank gas at t = {t:.1f} s")
+        g, w = fluid.check_phase(g, f"tank gas during the {phase} phase, t = {t:.1f} s ({t / 60:.1f} min)")
         warnings += w
         row = dict(t_s=t, phase=phase, P_bar=g.P / 1e5, T_C=g.T - 273.15, Tw_C=y[TW] - 273.15,
                    m_kg=y[M], rho=g.rho, Z=g.Z)

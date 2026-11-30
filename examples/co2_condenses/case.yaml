@@ -1,0 +1,25 @@
+# EXPECTED TO STOP. The same CO2 fill taken to 75 bar end-of-fill.
+# What decides condensation on cooling is the DENSITY, not the end-of-fill pressure:
+# at constant mass the gas cools toward 20 °C, and it reaches the saturation line if
+# its density m/V exceeds that of saturated CO2 vapour at 20 °C (194 kg/m3).
+#  - 65 bar end-of-fill would end at ~39 °C and 174 kg/m3: it settles to 55.2 bar, still gas
+#    (below the 57.3 bar saturation pressure), even though 65 bar is above it.
+#  - 75 bar end-of-fill packs in more than 194 kg/m3, so the cooling gas would start to
+#    condense. compfill models gas only, so it stops with a phase message instead of
+#    returning wrong numbers. (Real CO2 cylinders are filled with liquid, by weight.)
+name: CO2 fill to 75 bar (stops when the cooling gas would condense)
+gas: CO2
+units: {pressure: bar, temperature: C}
+mode: A
+compressor:
+  flow: 2 g/s
+  stages: auto
+  intercooler_outlet: 35 C
+  aftercooler_outlet: 35 C
+tank:
+  volume: 20 L
+  wall:
+    - {material: steel_CrMo, mass: 25 kg, mass_source: assumed}
+ambient_temperature: 20 C
+fill:
+  target_pressure: 75 bar

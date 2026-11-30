@@ -1,0 +1,23 @@
+# Hydrogen from a 20 bar source (e.g. an electrolyser) compressed into a 50 L Type 3
+# tank (aluminium liner + carbon-fibre wrap) holding 20 bar, to 350 bar.
+# Wall masses: area (0.843 m2 for 50 L at L/D 3) x thickness of Woodfield et al. 2008
+# vessel A (liner 4.25 mm, CFRP 17 mm) x their densities (Al 2700, FRP 1530 kg/m3).
+# The h values of Woodfield 2008 were inferred for exactly this kind of tank and gas.
+name: H2 compressor fill, 20 bar to 350 bar, 50 L Type 3 tank
+gas: H2
+units: {pressure: bar, temperature: C}
+mode: A
+compressor:
+  suction_pressure: 20 bar
+  suction_temperature: 20 C
+  flow: 2 g/s
+  stages: auto
+tank:
+  volume: 50 L
+  wall:
+    - {material: Woodfield2008_Al_liner, mass: 9.67 kg, mass_source: "derived: 0.843 m2 x 4.25 mm x 2700 kg/m3 (Woodfield 2008)"}
+    - {material: Woodfield2008_CFRP, mass: 21.9 kg, mass_source: "derived: 0.843 m2 x 17 mm x 1530 kg/m3 (Woodfield 2008)"}
+  initial_pressure: 20 bar
+ambient_temperature: 20 C
+fill:
+  target_pressure: 350 bar

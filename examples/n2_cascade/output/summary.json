@@ -1,0 +1,74 @@
+{
+  "name": "N2 cascade fill, 300 bar bank to 200 bar, 10 L steel cylinder",
+  "outputs": {
+    "fill time": [
+      0.6835887803920863,
+      "min"
+    ],
+    "final mass": [
+      1.9108503473554308,
+      "kg"
+    ],
+    "final mass as standard volume (CGA_US)": [
+      1.646688487004862,
+      "m\u00b3"
+    ],
+    "mass added": [
+      1.8992020455655532,
+      "kg"
+    ],
+    "end-of-fill pressure": [
+      200.00000000000003,
+      "bar a"
+    ],
+    "end-of-fill gas temperature": [
+      55.46775058145147,
+      "\u00b0C"
+    ],
+    "end-of-fill Z": [
+      1.0731062006611019,
+      "\u2013"
+    ],
+    "end-of-fill wall temperature": [
+      35.16624624333372,
+      "\u00b0C"
+    ],
+    "settled pressure (fully cooled to ambient)": [
+      171.71261464214038,
+      "bar a"
+    ],
+    "pressure at end of settle phase": [
+      171.79269657998964,
+      "bar a"
+    ],
+    "gas temperature at end of settle phase": [
+      20.100000000000023,
+      "\u00b0C"
+    ],
+    "settle time": [
+      9.051954110114062,
+      "h"
+    ],
+    "heat from gas into wall during fill": [
+      0.02776423008790252,
+      "kWh"
+    ],
+    "heat from wall to ambient during fill": [
+      0.00010268207853370912,
+      "kWh"
+    ],
+    "heat from wall to ambient, fill + settle": [
+      0.04216618738438368,
+      "kWh"
+    ],
+    "energy balance residual": [
+      4.894990539374894e-16,
+      "(of |dU_gas - H_in| + |dU_wall| + |Q_aw| + m_in P_end/rho_end)"
+    ],
+    "mass balance residual": [
+      1.1691468290247647e-16,
+      "\u2013"
+    ]
+  },
+  "warnings": []
+}

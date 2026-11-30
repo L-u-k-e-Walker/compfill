@@ -741,13 +741,14 @@ Package `src/compfill/`:
 | `tank.py` | `Tank` (V, areas, wall), `gas_state(m, U)` | 5 |
 | `fill.py` | `rhs`, `fill_modeA`, `fill_modeB`, `settle`, `overfill`, `Result` | 5, 6 |
 | `balance.py` | `close`, `sankey` | 8 |
-| `case.py` | YAML case schema, defaults with provenance tags (cited / assumed / user) | 5 knobs |
+| `case.py` | YAML case files: quantities with units (`3500 psig`, `20 C`, `300 SLPM`), DEFAULTS with their sources, every input logged as user / cited / assumed (*Phase 3*) | 5 knobs |
 | `plots.py` | matplotlib (reports) and plotly (app) figures | 9 |
 | `report.py` | key-output tables (Markdown), history / stage / T–s / Sankey figures (*Phase 2*) | 9 |
 | `data_johnson2015.py` | published measurements for test 6 (*Phase 2*) | 10 |
 | `plotstyle.py` | shared matplotlib style (dataviz reference palette, light mode) | — |
-| `cli.py` | `compfill run case.yaml`, `compfill sweep ...` (Phase 3) | — |
-| `app/streamlit_app.py` | Streamlit app (Phase 3) | — |
+| `cli.py` | `compfill run | validate | sweep | examples | app` (*Phase 3*) | — |
+| `runner.py` | runs a Case, summary, Markdown report, writes all outputs; shared by CLI and app (*Phase 3*) | 9 |
+| `app/streamlit_app.py` | Streamlit app: knobs in the sidebar in the chosen units, builds the same case dict as a YAML file, results in tabs with plotly figures (history, stages, T–s, Sankey, sweep) (*Phase 3*) | — |
 
 Every default value in `case.py` carries a provenance tag, so the output can say where each
 number came from ("cited: Woodfield 2008", "assumed", "user").

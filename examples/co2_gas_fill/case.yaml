@@ -1,0 +1,20 @@
+# CO2 kept below its saturation pressure. CO2's critical point is 31 °C / 73.8 bar and
+# at 20 °C it condenses at 57.3 bar. Filling gas-phase CO2 to 45 bar end-of-fill keeps
+# every state single-phase, including the settled state at 20 °C. Note how CO2's
+# larger molecules show strong real-gas effects even at 45 bar (Z well below 1).
+name: CO2 gas fill to 45 bar, 20 L steel cylinder
+gas: CO2
+units: {pressure: bar, temperature: C}
+mode: A
+compressor:
+  flow: 2 g/s
+  stages: auto
+  intercooler_outlet: 35 C   # warmer than the default so interstage CO2 stays far from condensing
+  aftercooler_outlet: 35 C
+tank:
+  volume: 20 L
+  wall:
+    - {material: steel_CrMo, mass: 25 kg, mass_source: assumed}
+ambient_temperature: 20 C
+fill:
+  target_pressure: 45 bar

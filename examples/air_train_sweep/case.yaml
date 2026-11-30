@@ -1,0 +1,11 @@
+# Steady-state compressor train only (no tank): air from 1 atm to 3,500 psig, with a
+# stage-count sweep. Same case as studies/gate1_air_sweep.
+name: Air train, 1 atm to 3,500 psig, steady state
+gas: air
+mode: train
+compressor:
+  flow: 100 SLPM
+  stages: auto
+fill:
+  target_pressure: 3500 psig
+sweep: {stages: [1, 8]}

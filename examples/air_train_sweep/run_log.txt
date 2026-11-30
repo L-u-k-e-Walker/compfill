@@ -1,0 +1,16 @@
+Air train, 1 atm to 3,500 psig, steady state  (mode train, air, HEOS)
+  number of stages                                           7 
+  stage ratio                                                2.20891 –
+  delivered pressure                                         242.33 bar a
+  hottest discharge                                          132.893 °C
+  discharge limit                                            150 °C
+  shaft power                                                1.45128 kW
+  electric power                                             1.6605 kW
+  specific electric energy                                   0.230622 kWh/kg
+  specific electric energy per standard m³ (CGA_US)          0.27675 kWh/m³
+  intercooler duty                                           1.25778 kW
+  aftercooler duty                                           0.248381 kW
+  train isentropic efficiency                                0.75 –
+  overall isothermal efficiency, shaft                       0.633343 –
+  overall isothermal efficiency, electric                    0.553542 –
+wrote 6 files to examples/air_train_sweep/output/
