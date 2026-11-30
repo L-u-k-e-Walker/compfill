@@ -166,3 +166,59 @@
 - Tests: 77 pass (~30 s): case parsing, every example builds, CLI outputs and clean error
   exit, sweep, YAML reproduces the Gate 2 overfill (288.86 bar), app tests.
 - **Stopped at GATE 3.**
+
+## 2026-11-30: Gate 3 approved; Phase 4 (docs)
+
+- Gate 3 approved ("approved, start phase 4"; pushes to GitHub approved). Merged `phase-3`
+  → `main`, branched `phase-4`.
+- **What changes when** (`studies/what_changes_when/study.py`, doc
+  `docs/WHAT_CHANGES_WHEN.md`, test `tests/test_what_changes_when.py`):
+  - **Setup.** 29 knobs, up and down (or one alternative) from the Gate 2 fill with N = 7
+    fixed: 53 fills (51 variants + 2 bases), 8 in parallel, ~30 s.
+  - **Outputs:** fill time, specific electric energy, hottest discharge, peak tank gas T,
+    settled pressure, final mass, settle time.
+  - **Thresholds:** 0.1 % / 0.05 K count as "no change".
+  - **Predictions** were written into the script before the first run.
+  - **Result:** 25 of 357 predicted output changes were wrong. They are kept in the table
+    (✗) with a revised prediction and a lesson; the test checks against the revised
+    predictions.
+  - **Main lesson:** work per kilogram follows the shape of the pressure path, not the tank
+    temperature. A tank that ends hotter has risen further in temperature, so its early
+    kilograms went in at a smaller fraction of the final pressure. Checked numerically: mean
+    P/P_end over the added mass is 0.4616 (30 kg wall) / 0.4644 (base) / 0.4690 (120 kg) /
+    0.4786 (adiabatic), the same order as kWh/kg.
+  - **Other wrong predictions:**
+    - Argon fills *longer* than air at the same SLPM (Z 0.99 vs 1.08 at 242 bar, 50 °C;
+      the wall keeps the tank only 3 K hotter).
+    - A bigger tank with the same wall settles *faster* (area +31 %, heat capacity +11 %).
+    - An adiabatic fill settles *faster* (the heat to shed scales with the mass added,
+      26 % less).
+    - Several changes fell below the threshold (flow, h_in, T_amb on the work per kg; P0
+      0.1 bar; h_in_settle).
+  - **Test design.**
+    - The study's worker pool uses "spawn" (fork warned in a threaded parent, and Windows
+      has no fork).
+    - In the full suite, workers died after the Streamlit AppTest tests (they re-import a
+      changed main module), so the test runs the study as a subprocess with `--check`
+      (writes nothing).
+- **Edge case found and fixed:** an idle train (tank below suction pressure) reported a small
+  negative isothermal reference work. It came from applying the formula from P_in down to
+  P_in(1−f)^N. Now W_iso = 0 when idle (THEORY 4.5 "Changed in Phase 4"; test
+  `test_idle_train_passes_gas_through`).
+  - The tank physics was already right: gas passes through at the suction temperature,
+    coolers do not heat (THEORY 4.1).
+  - My first tank-independence test wrongly assumed suction pressure never affects the tank;
+    corrected (it does while the tank is below suction pressure).
+- Clearer error for `gas: air` with `backend: PR`: it now suggests `air_mix`. CoolProp's PR
+  has no pseudo-pure air.
+- **Docs:**
+  - `README.md`: install, usage (app, CLI, YAML, Python), examples, verification, layout,
+    limits up front.
+  - `docs/HOW_IT_WORKS.md`: one run through the code, each equation next to its function.
+  - `docs/CASE_FILES.md`: every YAML key, unit and default.
+  - `docs/WHAT_CHANGES_WHEN.md`.
+  - THEORY §11 and the "Function:" lines now name the built functions; they were the Gate 0
+    plan names. Checked by a script that imports every name.
+  - Doc claims checked against runs: the Python snippet output, the YAML example validates,
+    balance residuals ~1e-14 (I first wrote 1e-8), lesson numbers (heat capacities, Z).
+- Tests: 80 pass (~60 s).

@@ -1,16 +1,17 @@
 # STATUS
 
-- **Current phase:** 3 (CLI + YAML case files + Streamlit app): complete, waiting at
-  **GATE 3**.
-- **Branch:** `phase-3` (not merged, not pushed). `main` has Phases 0–2.
-- **Gate 3 material:**
-  - `examples/README.md` and the 7 example folders (case.yaml + output/);
-  - the app: `conda run -n fill compfill app`, or
-    `conda run -n fill streamlit run app/streamlit_app.py`;
-  - CLI: `compfill run|validate|sweep|examples|app`.
-  - Tests: 77 pass.
-- **Waiting for:** your try-out of the app and CLI, and Gate 3 approval.
-- **Next step after approval:** merge `phase-3` → `main`, branch `phase-4` (docs). Then:
-  - README (install, usage, examples);
-  - "how it works" walkthrough mapping equations to code;
-  - "what changes when" table, with each predicted direction confirmed by a test or sweep.
+- **Current phase:** 4 (docs): complete. Phase 4 has no gate in MISSION; it is presented for
+  review together with the Phase 5 question.
+- **Branch:** `phase-4` (pushed). `main` has Phases 0–3 (pushed).
+- **Phase 4 material:**
+  - `README.md`;
+  - `docs/HOW_IT_WORKS.md`;
+  - `docs/WHAT_CHANGES_WHEN.md` (+ `studies/what_changes_when/`, guarded by
+    `tests/test_what_changes_when.py`);
+  - `docs/CASE_FILES.md`;
+  - THEORY §11 updated to the built function names.
+- **Tests:** 80 pass.
+- **Waiting for:**
+  - your review of the docs (then merge `phase-4` → `main`);
+  - whether to do Phase 5 (optional: reciprocating volumetric efficiency, motor part-load
+    curve).

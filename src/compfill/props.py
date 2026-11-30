@@ -126,7 +126,9 @@ class Fluid:
         try:
             self._st = self._new_state(backend)
         except ValueError as e:
-            raise PropertyError(f"CoolProp cannot build {backend} model for {self.label}: {e}") from e
+            hint = (" Peng-Robinson has no pseudo-pure air; use gas 'air_mix' (N2/O2/Ar mixture)."
+                    if backend == "PR" and "AIR" in [c.upper() for c in self.components] else "")
+            raise PropertyError(f"CoolProp cannot build {backend} model for {self.label}: {e}.{hint}") from e
         self.M = self._st.molar_mass()  # kg/mol
         # Specific gas constant of the equation of state itself. Each reference EOS
         # was fitted with the gas constant of its day (e.g. 8.31451 for N2, Span
