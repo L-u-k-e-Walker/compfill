@@ -48,7 +48,10 @@ AIR_MIX = {"N2": 0.7812, "O2": 0.2096, "Ar": 0.0092}
 
 T_GUARD_MARGIN = 10.0  # K, THEORY 2.4 (assumed, approved at Gate 0)
 SOLVE_XTOL = 1e-9  # K, temperature tolerance of the inverse solves
-RESIDUAL_TOL_K = 1e-6  # K, temperature-equivalent residual allowed after a solve
+# K, temperature-equivalent residual allowed after a solve. Peng-Robinson h and s carry
+# round-off noise up to ~2e-5 K-equivalent (seen in Phase 2); the smallest silent error
+# found in recon was 15 K. 1e-3 K sits safely between the two.
+RESIDUAL_TOL_K = 1e-3
 
 
 class PropertyError(RuntimeError):
@@ -169,6 +172,10 @@ class Fluid:
             return st
         except ValueError as e:
             first = str(e)
+        if "Saturation pressure" in first and "is within" in first:
+            # Pure fluid exactly on its saturation line: CoolProp refuses PT there
+            raise PhaseError(f"{where}: the state ({a / 1e5:.6g} bar, {b - 273.15:.3f} °C) lies on the "
+                             f"saturation line of {self.label}; compfill models single-phase gas only.")
         if self.is_mixture and self.backend == "HEOS":
             # Gas-imposed root failed (cold, dense CO2-rich states): retry this call unimposed
             st.unspecify_phase()
@@ -191,9 +198,33 @@ class Fluid:
     # ------------------------------------------------------------- states
     def state_PT(self, P, T, where="state_PT") -> State:
         self._check_window(T, P, where)
-        st = self._read(self._update(CP.PT_INPUTS, P, T, where))
-        # keep the inputs exactly (CoolProp may return P re-computed from its density iteration)
-        return replace(st, P=P, T=T)
+        st = self._polish_density(self._update(CP.PT_INPUTS, P, T, where), P, T, self.impose_gas)
+        # keep the inputs exactly
+        return replace(self._read(st), P=P, T=T)
+
+    @staticmethod
+    def _polish_density(st, P, T, impose_gas):
+        """Refine CoolProp's PT density with Newton steps on P(rho, T) using the direct
+        DT call: rho <- rho - (P(rho, T) - P) / (dP/drho)_T.
+
+        Why: near the boundary where the Peng-Robinson cubic changes between one and
+        three real roots, CoolProp's PT density is off by up to ~1.6e-5 in pressure
+        (found in Phase 2), which puts noise of ~2e-3 K into h and s. Two steps bring
+        it to machine precision. HEOS densities are normally already exact; then
+        nothing is done.
+        """
+        # After a PT call CoolProp reports the *input* P, so re-evaluate P(rho, T) directly.
+        # DT is a direct evaluation, so imposing the gas phase there only skips CoolProp's slow
+        # mixture phase determination (needed after an unimposed fallback call).
+        if impose_gas:
+            st.specify_phase(CP.iphase_gas)
+        st.update(CP.DmassT_INPUTS, st.rhomass(), T)
+        for _ in range(3):
+            if abs(st.p() / P - 1.0) <= 1e-13:
+                break
+            rho = st.rhomass() - (st.p() - P) / st.first_partial_deriv(CP.iP, CP.iDmass, CP.iT)
+            st.update(CP.DmassT_INPUTS, rho, T)
+        return st
 
     def state_DT(self, rho, T, where="state_DT") -> State:
         self._check_window(T, None, where)

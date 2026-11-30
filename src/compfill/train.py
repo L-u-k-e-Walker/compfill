@@ -241,17 +241,18 @@ def cooler(fluid, inlet: State, T_set, f_drop):
 
 
 # ------------------------------------------------------------------ 4.5
-def isothermal_work(fluid, P_in, T_in, P_out):
+def isothermal_work(fluid, P_in, T_in, P_out, check_phase=True):
     """Isothermal reversible work per kg at T_in (THEORY 4.5):
         w_iso = (h(P_out, T_in) - h(P_in, T_in)) - T_in (s(P_out, T_in) - s(P_in, T_in)).
     Returns None (with the reason) if the end state at T_in is not a gas.
     """
     a = fluid.state_PT(P_in, T_in, "isothermal reference (inlet)")
     b = fluid.state_PT(P_out, T_in, "isothermal reference (outlet)")
-    try:
-        fluid.check_phase(b, "isothermal reference outlet")
-    except PhaseError as e:
-        return None, f"isothermal reference undefined: {e}"
+    if check_phase:
+        try:
+            fluid.check_phase(b, "isothermal reference outlet")
+        except PhaseError as e:
+            return None, f"isothermal reference undefined: {e}"
     return (b.h - a.h) - T_in * (b.s - a.s), None
 
 
@@ -309,7 +310,7 @@ def run_train(fluid, spec: TrainSpec, P_in, T_in, P_out, m_dot, check_phases=Tru
     W_shaft = sum(s.W for s in stages)
     eta_mm = spec.eta_mech * spec.eta_motor
     W_elec = W_shaft / eta_mm
-    w_iso, reason = isothermal_work(fluid, P_in, T_in, delivered.P)
+    w_iso, reason = isothermal_work(fluid, P_in, T_in, delivered.P, check_phases)
     if reason:
         warnings.append(reason)
     W_iso = None if w_iso is None else m_dot * w_iso

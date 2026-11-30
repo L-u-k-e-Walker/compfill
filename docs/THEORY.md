@@ -116,7 +116,16 @@ Rules (each from RECON §2–5):
      for N2), so CODATA would make $Z - 1$ wrong by about 6e-6 at low pressure.
    - The ideal-gas mode uses the same $R$, so the low-pressure limits agree (test 4).
    - A PT state keeps the input P and T exactly, and a DT state keeps ρ and T exactly.
-5. **Errors**: every CoolProp `ValueError` is re-raised as compfill's `PropertyError`, with
+5. **Density polish** (*added in Phase 2*): after every PT call, two Newton steps on
+   $P(\rho, T) = P$ refine the density using the direct DT call:
+   $\rho \leftarrow \rho - (P(\rho, T) - P)/(\partial P/\partial \rho)_T$.
+   - Near the boundary where the PR cubic changes between one and three real roots,
+     CoolProp's PR density was off by up to 1.6e-5 in pressure, which put about 2e-3 K of
+     noise into h and s.
+   - HEOS densities are already exact, so nothing changes there.
+   - A pure-fluid state exactly on its saturation line (CoolProp refuses PT there) becomes a
+     phase error.
+6. **Errors**: every CoolProp `ValueError` is re-raised as compfill's `PropertyError`, with
    - the gas,
    - the backend,
    - the inputs, and
@@ -143,10 +152,13 @@ So for a given target there is exactly one T, and a bracketing root finder will 
    - An invalid guess is replaced by the nearest valid temperature (search ×1.1 up and down).
 3. Solve: Brent's method (`scipy.optimize.brentq`), tolerance 1e-9 K.
 4. **Residual check**: recompute the target property at the found T, and require a
-   **temperature-equivalent residual** below 1e-6 K: $|\Delta h|/c_p$, $T|\Delta s|/c_p$ or
+   **temperature-equivalent residual** below 1e-3 K: $|\Delta h|/c_p$, $T|\Delta s|/c_p$ or
    $|\Delta u|/c_v$. If not, stop with `PropertyError`.
    - *Changed in Phase 1* from "relative residual < 1e-8": a relative residual depends on
      the arbitrary zero of h, s and u, while a residual in kelvin does not.
+   - *Changed in Phase 2*: limit 1e-3 K (was 1e-6 K). Peng–Robinson h and s carry round-off
+     noise up to about 2e-5 K-equivalent, which tripped the tighter limit. The smallest silent
+     error found in recon was 15 K, so 1e-3 K still catches it with four orders of margin.
 
    This catches the silent errors seen in RECON §3.3. Prototype accuracy was better than
    1e-9 K against CoolProp's own flashes, at 0.01–0.5 ms per solve (RECON §4).
@@ -455,13 +467,16 @@ Functions: `tank.Tank` (geometry, wall), `fill.rhs` (the three equations), `tank
 
 ### 6.1 Integration (both modes)
 
-- `scipy.integrate.solve_ivp`, default method LSODA, relative tolerance knob default 1e-6,
-  optional maximum step; outputs saved on a uniform time grid (knob).
+- `scipy.integrate.solve_ivp`, method LSODA, relative tolerance knob default 1e-7, maximum
+  step = (estimated fill time)/100; outputs saved on a uniform time grid (knob, default 300
+  points per phase).
 - **Stop event**: tank pressure reaches the target end-of-fill pressure, or tank mass reaches
   a target mass (overfill, 6.5).
 - **Bookkeeping**: running energy totals are integrated as extra ODE variables, so energy is
   counted at the same accuracy as the state:
-  $E_{elec}$, $E_{shaft}$, $Q_{ic}$, $Q_{ac}$, $Q_{loss}$, $Q_{gw}$, $Q_{aw}$, $m_{in}$, and $H_{in} = \int \dot m_{in} h_{in} dt$.
+  $E_{elec}$, $E_{shaft}$, $Q_{ic}$, $Q_{ac}$, $Q_{loss}$, $Q_{gw}$, $Q_{aw}$, $m_{in}$, and $H_{in} = \int \dot m_{in} h_{in} dt$,
+  plus $\int \dot W_{iso} dt$ and the isentropic work $\int \sum_i \dot m\,w_{s,i}\,dt$ (*added in Phase 2*,
+  for the fill-averaged isothermal and train isentropic efficiencies).
 
 ### 6.2 Mode A: compressor fill
 
@@ -513,6 +528,16 @@ $$G^* = P_r\sqrt{\frac{k}{R T_r}}\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}}
 - The run also stops if the flow falls below a small fraction (1e-6) of its initial value.
 
 Functions: `orifice.mass_flux`, `orifice.choked_pressure`, `fill.inflow_modeB`.
+
+### 6.3b Supply at a given temperature (*added in Phase 2*)
+
+Gas arrives at a given temperature $T_{sup}$ at the tank pressure, with a fixed mass flow and
+no compressor: $h_{in} = h(P(t), T_{sup})$.
+- This is mode A's tank side without the train.
+- It matches what fill experiments report: inlet temperature measured just upstream of the
+  tank.
+- It is used for verification test 6 (Johnson et al. 2015).
+- Function: `fill.TemperatureSupply`.
 
 ### 6.4 Settle phase
 
@@ -590,6 +615,13 @@ assumption is poor. Example: 17 mm CFRP has $t_w^2/\alpha$ ≈ 640 s, comparable
 These were inferred for hydrogen in 39–205 L tanks. For other gases and sizes they are a
 starting point, labelled "assumed transferable" in the output.
 
+**Finding from test 6 (Phase 2)**: for the plastic-lined (HDPE) Type IV tank of Johnson et al.
+2015, 500 W/(m² K) with the wall held at room temperature over-cools the gas by 30–40 K.
+- The effective value that reproduces each measured temperature is 73–103 W/(m² K)
+  (`studies/test6_johnson2015`).
+- The low-conductivity liner adds a thermal resistance that a lumped wall cannot represent,
+  so for plastic-lined tanks use a much lower $h_{in}$ (or the measured value, if known).
+
 **Optional correlation** (`heat.woodfield2007`), giving a gas- and flow-specific $h_{in}$:
 - Correlation, Woodfield, Monde, Mitsutake 2007, Eq. (5):
   $$Nu_H = 0.56\,Re_d^{0.67} + 0.104\,Ra_H^{0.352},\quad Nu_H = \frac{h_{in}H}{\lambda},\quad Re_d = \frac{4\dot m}{\pi d \mu},\quad Ra_H = \frac{g\beta\,|T_g - T_w|\,c_p\,\rho^2 H^3}{\mu\lambda}$$
@@ -632,10 +664,13 @@ That is why the Sankey diagram and the report use it.
 Reported, with the requirement |residual| < 0.5 % (MISSION §4) and an expected value near
 solver tolerance:
 
-$$\text{residual}_A = \frac{\text{LHS} - \text{RHS}}{E_{elec}},\qquad \text{residual}_B = \frac{\text{LHS} - \text{RHS}}{|\Delta U_{gas} - m_{in}h_{in}| + |\Delta U_{wall}| + |Q_{aw}|}$$
+$$\text{residual}_A = \frac{\text{LHS} - \text{RHS}}{E_{elec}},\qquad \text{residual}_B = \frac{\text{LHS} - \text{RHS}}{|\Delta U_{gas} - H_{in}| + |\Delta U_{wall}| + |Q_{aw}| + m_{in} P_{end}/\rho_{end}}$$
 
-Mode B has no electric input, so it is normalised by the sum of the sizes of its
-reference-independent terms instead.
+Mode B has no electric input, so it is normalised by the sizes of its reference-independent
+terms instead.
+- *Changed in Phase 2*: the flow work $m_{in} P_{end}/\rho_{end}$ was added to the scale.
+- Without it, an adiabatic mode-B fill has $\Delta U_{gas} = H_{in}$ and $Q_{aw} \approx 0$, so the
+  planned scale is zero.
 
 Two further checks:
 - **Mass**: $m_{end} - m_0 = m_{in}$.
@@ -681,7 +716,7 @@ Function: `balance.close`.
 | 4 | real gas → ideal gas at low pressure | HEOS $Z \to 1$; stage and fill results vs ideal mode at 0.01–1 bar with small temperature changes (so $c_p(T)$ variation is small) | stated per check, e.g. 0.5 % |
 | 5a | mass and energy conservation, every run | residual of section 8 | < 0.5 % (expected ≈ solver tolerance) |
 | 5b | HEOS vs PR, air and N2, up to target pressure | **reported**, not pass/fail: Z, stored mass, work, final T; RECON §1 already shows about 3 % in Z at 241 bar | report |
-| 6 | independent published real-gas example | **open**: no usable open-access example found yet (RECON §9) | — |
+| 6 | independent published real-gas example: Johnson et al. 2015 Sandia H2 fills (36.9 L Type IV, 5 cases to 13.79 MPa) | (a) EOS initial mass vs reported, cases 4–5; (b) EOS end temperature from measured mass and pressure vs measured max T (reported); (c) model bracket adiabatic / wall at room T with h = 500 (regression on case 4) and the effective h per case (reported) | (a) 2 %; (b), (c) reported, see `studies/test6_johnson2015` |
 
 Also tested (unit tests):
 - inverse solves round-trip;
@@ -708,6 +743,8 @@ Package `src/compfill/`:
 | `balance.py` | `close`, `sankey` | 8 |
 | `case.py` | YAML case schema, defaults with provenance tags (cited / assumed / user) | 5 knobs |
 | `plots.py` | matplotlib (reports) and plotly (app) figures | 9 |
+| `report.py` | key-output tables (Markdown), history / stage / T–s / Sankey figures (*Phase 2*) | 9 |
+| `data_johnson2015.py` | published measurements for test 6 (*Phase 2*) | 10 |
 | `plotstyle.py` | shared matplotlib style (dataviz reference palette, light mode) | — |
 | `cli.py` | `compfill run case.yaml`, `compfill sweep ...` (Phase 3) | — |
 | `app/streamlit_app.py` | Streamlit app (Phase 3) | — |

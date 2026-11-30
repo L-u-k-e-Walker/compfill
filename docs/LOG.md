@@ -77,3 +77,50 @@
   - optimal ratios save only 0.07 %;
   - η_s sensitivity: N = 6 for η_s ≥ 0.80.
   - **Stopped at GATE 1.**
+
+## 2026-11-29 — Gate 1 approved; Phase 2 (tank fill, settle, overfill, tests 3/5/6)
+- User approved Gate 1 and confirmed 21.11 °C. `phase-1` merged to `main`; branch `phase-2`.
+- New modules:
+  - `heat.py`: constant h (Woodfield 2008); Woodfield 2007 Eq. 5 correlation; Daney Eq. 7;
+  - `tank.py`: geometry, wall layers with cited c_p presets, Biot check;
+  - `orifice.py`: real-gas isentropic nozzle, choked P* by bounded search;
+  - `fill.py`:
+    - supplies: CompressorSupply (A), ReservoirSupply (B), TemperatureSupply (new);
+    - ODE with 15 variables;
+    - stop on pressure or mass, settle phase, overfill;
+  - `balance.py`: closure, Sankey flows;
+  - `report.py`: tables, history, stages, T–s and Sankey figures;
+  - `data_johnson2015.py`.
+- Changes vs THEORY, all marked in THEORY:
+  - **Density polish after PT calls.** CoolProp's PR density was off by up to 1.6e-5 in
+    pressure near the one/three-root boundary of the cubic (N2 at 47 bar, 356 K). That gave
+    2e-3 K of noise in s and tripped the residual check. Two Newton steps with the direct DT
+    call fix it. A first attempt did nothing, because CoolProp reports the input P after a PT
+    call; P(ρ,T) is now re-evaluated first.
+  - **Residual limit 1e-3 K (was 1e-6 K).** PR round-off is up to about 2e-5 K-equivalent even
+    after the polish (measured); the smallest silent error is 15 K.
+  - **Saturation-line PT error → PhaseError** with a clear message (CO2 supply at exactly Psat).
+  - **TemperatureSupply mode** (gas at given T and tank pressure) for test 6.
+  - **Mode-B residual scale** gets the flow work m_in P/ρ; the planned scale is zero for an
+    adiabatic mode-B fill.
+  - **Isentropic-work accumulator** for the fill-averaged train isentropic efficiency.
+- Tests: 60 pass in 20 s.
+  - Test 3: T_end matches the exact mass/energy formula to 1e-7 and reaches kT_in within 1e-5
+    at m0/m = 1e-6.
+  - Test 3b: ideal choked orifice to 1e-9.
+  - Test 5: closure ~1e-15 in every run, overfill settles to target. HEOS vs PR fill: PR
+    stores 2.7 % (air) / 3.2 % (N2) more mass.
+  - Test 6 (Johnson 2015):
+    - (a) EOS initial mass within 0.2 % / 0.7 % for cases 4 / 5. Cases 1 and 3 are 19–23 %
+      off; reported only (a few grams at 0.14 MPa).
+    - (b) EOS end temperature from measured mass at 13.79 MPa is −0.7 to +8.3 K from the
+      measured max.
+    - (c) adiabatic 96–154 °C, wall at 23 °C with h = 500 gives 31–45 °C, measured 60–87 °C.
+      An effective h of 73–103 W/m²K fits each case.
+    - The case-4 bracket assertion was written after seeing these results; it is a regression
+      check, stated as such in the test.
+- Gate 2 study `studies/gate2_air_fill/`: air, 50 L steel cylinder, 300 SLPM, 7 stages.
+  - 33.1 min to 242.33 bar, gas peaks at 53.9 °C, settles to 207.7 bar.
+  - Overfill: 288.9 bar end-of-fill.
+  - 0.181 kWh/kg.
+  - **Stopped at GATE 2.**
