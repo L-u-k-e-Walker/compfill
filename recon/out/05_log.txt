@@ -1,0 +1,12 @@
+HEOS Air                      P=1 bar mu=1.8537e-05 k=2.6384e-02 | P=200 bar mu=2.3700e-05 k=3.7572e-02
+HEOS Nitrogen                 P=1 bar mu=1.7890e-05 k=2.5968e-02 | P=200 bar mu=2.3184e-05 k=3.7483e-02
+HEOS Hydrogen                 P=1 bar mu=8.9385e-06 k=1.8670e-01 | P=200 bar mu=9.2823e-06 k=2.0216e-01
+HEOS Helium                   P=1 bar mu=1.9930e-05 k=1.5597e-01 | P=200 bar mu=2.0549e-05 k=1.6761e-01
+HEOS CarbonDioxide            P=1 bar mu=1.5003e-05 k=1.6774e-02 | P=200 bar mu=9.4049e-05 k=1.0599e-01
+HEOS Methane                  P=1 bar mu=1.1255e-05 k=3.4394e-02 | P=200 bar mu=1.8958e-05 k=6.1588e-02
+HEOS Nitrogen&Oxygen&Argon    P=1 bar mu=1.8477e-05 k=2.6002e-02 | P=200 bar mu=2.4018e-05 k=3.7530e-02
+HEOS CarbonDioxide&Nitrogen   P=1 bar mu=1.5269e-05 k=1.7693e-02 | P=200 bar (fallback: unimposed) mu=7.1267e-05 k=8.9002e-02
+HEOS Nitrogen&Hydrogen        P=1 bar mu=1.2645e-05 k=1.0633e-01 | P=200 bar mu=1.4556e-05 k=1.1956e-01
+HEOS Methane&Hydrogen         P=1 bar mu=1.0998e-05 k=4.9625e-02 | P=200 bar mu=1.7061e-05 k=7.4185e-02
+PR   Nitrogen&Oxygen&Argon    P=1 bar mu=ERR(type not set) k=ERR(type not set) | P=200 bar mu=ERR(type not set) k=ERR(type not set)
+PR   Nitrogen                 P=1 bar mu=ERR(Viscosity model is not available for this flu) k=ERR(Thermal conductivity model is not available f) | P=200 bar mu=ERR(Viscosity model is not available for this flu) k=ERR(Thermal conductivity model is not available f)

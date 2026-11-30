@@ -1,0 +1,105 @@
+=== A. binary interaction parameters (both orders) ===
+  Nitrogen&Oxygen            betaT=0.9972 gammaT=0.9952 F=0 source=Gernert-Thesis-2013
+  Nitrogen&Argon             betaT=1.0006 gammaT=0.9893 F=0 source=Gernert-Thesis-2013
+  Nitrogen&CarbonDioxide     betaT=0.9941 gammaT=1.1077 F=1 source=Gernert-Thesis-2013
+  Nitrogen&Hydrogen          betaT=1.0569 gammaT=1.1757 F=0 source=Kunz-JCED-2012
+  Nitrogen&Methane           betaT=0.9981 gammaT=0.9793 F=1 source=Kunz-JCED-2012
+  Nitrogen&Helium            betaT=1.4433 gammaT=1.4718 F=0 source=Kunz-JCED-2012
+  Oxygen&Argon               betaT=1.0010 gammaT=0.9888 F=0 source=Gernert-Thesis-2013
+  Oxygen&CarbonDioxide       betaT=1.0000 gammaT=1.0320 F=0 source=Gernert-Thesis-2013
+  Oxygen&Hydrogen            betaT=1.0000 gammaT=1.0000 F=0 source=Kunz-JCED-2012
+  Oxygen&Methane             betaT=1.0000 gammaT=0.9500 F=0 source=Kunz-JCED-2012
+  Oxygen&Helium              betaT=1.0000 gammaT=1.0000 F=0 source=Kunz-JCED-2012
+  Argon&CarbonDioxide        betaT=1.0271 gammaT=0.9688 F=1 source=Gernert-Thesis-2013
+  Argon&Hydrogen             betaT=1.0000 gammaT=1.0000 F=0 source=Kunz-JCED-2012
+  Argon&Methane              betaT=0.9910 gammaT=0.9898 F=0 source=Kunz-JCED-2012
+  Argon&Helium               betaT=0.9699 gammaT=1.1130 F=1 source=Tkaczuk-JPCRD-2020
+  CarbonDioxide&Hydrogen     betaT=0.9423 gammaT=1.7829 F=0 source=Kunz-JCED-2012
+  CarbonDioxide&Methane      betaT=0.9779 gammaT=0.9757 F=1 source=Kunz-JCED-2012
+  CarbonDioxide&Helium       betaT=0.7684 gammaT=3.2075 F=0 source=Kunz-JCED-2012
+  Hydrogen&Methane           betaT=1.0000 gammaT=1.3526 F=1 source=Kunz-JCED-2012
+  Hydrogen&Helium            betaT=1.0000 gammaT=1.0000 F=0 source=Kunz-JCED-2012
+  Methane&Helium             betaT=1.0000 gammaT=3.1598 F=0 source=Kunz-JCED-2012
+
+=== B. imposing the gas phase: speed (us/call) and agreement ===
+  state T=350.0 K, P=100.0 bar;  columns PT | DT | PS | PH | DU
+  HEOS Air                    free |        3  dT=+0.0e+00 |        1  dT=+0.0e+00 |       47  dT=-2.3e-13 |       30  dT=-1.1e-13 |        8  dT=-7.7e-11
+  HEOS Air                    gas  |        6  dT=+0.0e+00 |        0  dT=+0.0e+00 |       45  dT=-2.3e-13 |       34  dT=-1.1e-13 |        8  dT=-7.7e-11
+  HEOS Nitrogen               free |        5  dT=+0.0e+00 |        1  dT=+0.0e+00 |       78  dT=+2.3e-13 |       49  dT=+0.0e+00 |     1808  dT=+5.6e-11
+  HEOS Nitrogen               gas  |       11  dT=+0.0e+00 |        1  dT=+0.0e+00 | ERR unable to solve 1phase PY flas | ERR unable to solve 1phase PY flas |       12  dT=+5.6e-11
+  HEOS Hydrogen               free |        3  dT=+0.0e+00 |        1  dT=+0.0e+00 |       41  dT=+0.0e+00 |       20  dT=+5.7e-14 |     1350  dT=+0.0e+00
+  HEOS Hydrogen               gas  |        6  dT=+0.0e+00 |        0  dT=+0.0e+00 |       34  dT=+0.0e+00 |       20  dT=+5.7e-14 |        7  dT=+0.0e+00
+  HEOS Nitrogen&Oxygen&Argon  free |     7010  dT=+0.0e+00 |     6206  dT=+0.0e+00 |    59234  dT=+5.7e-14 |    74574  dT=+0.0e+00 |     6255  dT=+0.0e+00
+  HEOS Nitrogen&Oxygen&Argon  gas  |       37  dT=+0.0e+00 |        3  dT=+0.0e+00 |     1174  dT=+5.7e-14 |     1189  dT=+0.0e+00 |     6160  dT=+0.0e+00
+  HEOS Methane&CarbonDioxide  free |     8558  dT=+0.0e+00 |     6204  dT=+0.0e+00 |   131404  dT=+1.1e-13 |   150334  dT=+0.0e+00 |  3689913  dT=+1.1e-13
+  HEOS Methane&CarbonDioxide  gas  |       22  dT=+0.0e+00 |        3  dT=+0.0e+00 |      738  dT=+0.0e+00 |      703  dT=+0.0e+00 |     4522  dT=+1.1e-13
+  HEOS Nitrogen&Hydrogen      free |     2341  dT=+0.0e+00 |     1738  dT=+0.0e+00 |    32689  dT=+2.9e-10 |    23143  dT=+0.0e+00 |     1695  dT=-3.2e-10
+  HEOS Nitrogen&Hydrogen      gas  |       19  dT=+0.0e+00 |        1  dT=+0.0e+00 |     1236  dT=+1.1e-13 |     1110  dT=+5.7e-14 |     1710  dT=-3.2e-10
+  PR   Nitrogen&Oxygen&Argon  free |      232  dT=+0.0e+00 |      160  dT=+0.0e+00 |     2073  dT=+5.1e-13 |     1974  dT=+1.3e-12 |      166  dT=+0.0e+00
+  PR   Nitrogen&Oxygen&Argon  gas  |        0  dT=+0.0e+00 |        0  dT=+0.0e+00 |      154  dT=+5.1e-13 |      150  dT=+1.3e-12 |      169  dT=+0.0e+00
+
+=== C. two-phase detection for mixtures ===
+  PT Methane&CarbonDioxide x=[0.5, 0.5] T=220.0 P=20.0 bar -> ('ok', ('twophase', 0.7422, 1704.97))
+  PT CarbonDioxide&Nitrogen x=[0.9, 0.1] T=270.0 P=40.0 bar -> ('ok', ('twophase', 0.6961, 3447.92))
+  PT CarbonDioxide&Nitrogen x=[0.9, 0.1] T=293.15 P=60.0 bar -> ('ok', ('gas', -1.0, 3883.87))
+  PT CarbonDioxide&Nitrogen x=[0.5, 0.5] T=250.0 P=50.0 bar -> ('ok', ('twophase', 0.9629, 3149.29))
+  PT CarbonDioxide&Nitrogen x=[0.9, 0.1] T=330.0 P=60.0 bar -> ('ok', ('gas', -1.0, 2747.25))
+  PT Nitrogen&Oxygen&Argon x=[0.7812, 0.2096, 0.0092] T=100.0 P=10.0 bar -> ('ok', ('liquid', -1.0, 26653.55))
+  phase envelope CarbonDioxide&Nitrogen [0.9, 0.1]: ('ok', {'n': 105, 'cricondenbar': (120.09, 343293.35), 'cricondentherm': (296.42, 85.41)})
+  phase envelope Nitrogen&Oxygen&Argon [0.7812, 0.2096, 0.0092]: ('ok', {'n': 211, 'cricondenbar': (132.86, 38.53), 'cricondentherm': (132.87, 38.47)})
+  phase envelope Methane&CarbonDioxide [0.5, 0.5]: ('ok', {'n': 87, 'cricondenbar': (255.45, 87.45), 'cricondentherm': (261.02, 78.48)})
+  DT with gas imposed at a two-phase density (CO2/N2 90/10, 270 K, 40 bar): ('ok', {'PT_phase': 'twophase', 'rho': 3447.92, 'DT_gas_imposed_P_bar': 45.842, 'DT_phase': 'gas'})
+
+=== D. silent PH errors and a residual check ===
+  O2/CO2 50/50 PH at T=293.15 P=1.01325: ('ok', {'T_true': 293.15, 'T_found': 293.15, 'h_target': 15305.34, 'h_at_T_found': 15305.34, 'phase_ref': 'gas', 'phase_found': 'gas'})
+  O2/CO2 50/50 PH at T=293.15 P=241.0: ('ok', {'T_true': 293.15, 'T_found': 293.15, 'h_target': 10247.03, 'h_at_T_found': 10247.03, 'phase_ref': 'liquid', 'phase_found': 'liquid'})
+  O2/CO2 50/50 PH at T=423.15 P=100.0: ('ok', {'T_true': 423.15, 'T_found': 423.15, 'h_target': 18872.68, 'h_at_T_found': 18872.68, 'phase_ref': 'gas', 'phase_found': 'gas'})
+  O2/CO2 50/50 PH at T=250.0 P=50.0: ('ok', {'T_true': 250.0, 'T_found': 235.2898, 'h_target': 11394.35, 'h_at_T_found': 8286.34, 'phase_ref': 'twophase', 'phase_found': 'gas'})
+
+=== E. pure CO2 near saturation ===
+  Psat(20 C) = 57.291 bar
+  PT 20 C,  50.000 bar: phase=gas, Q=-1.000, rho=140.6 kg/m3
+  PT 20 C,  57.233 bar: phase=gas, Q=-1.000, rho=193.6 kg/m3
+  PT 20 C,  57.348 bar: phase=liquid, Q=-1.000, rho=773.6 kg/m3
+  PT 20 C,  60.000 bar: phase=liquid, Q=-1.000, rho=782.6 kg/m3
+  PT 20 C,  80.000 bar: phase=supercritical_liquid, Q=-1.000, rho=827.7 kg/m3
+  DT at mid-dome density: phase=twophase, Q=0.201, P=57.291 bar
+  DU at same state: phase=twophase, Q=0.201, T=293.150 K
+  PropsSI('Phase') liquid: 0.0  PhaseSI: liquid
+
+=== F. outside the EOS validity range ===
+  Methane T=700.0 P=100.0 bar: ('ok', {'rho': 26.816, 'h': 2065508.1, 'Tmax': 625.0, 'pmax_bar': 10000.0})
+  Methane T=1500.0 P=100.0 bar: ('ok', {'rho': 12.534, 'h': 5863735.9, 'Tmax': 625.0, 'pmax_bar': 10000.0})
+  Oxygen T=300.0 P=1000.0 bar: ('error', 'ValueError: unable to calculate melting line T(p) for Simon curve for p=1e+08; bounds are 17074.3,8.06586e+07 Pa')
+  Hydrogen T=1100.0 P=100.0 bar: ('ok', {'rho': 2.166, 'h': 15790748.4, 'Tmax': 1000.0, 'pmax_bar': 20000.0})
+  Nitrogen T=2500.0 P=100.0 bar: ('ok', {'rho': 13.274, 'h': 2973410.5, 'Tmax': 2000.0, 'pmax_bar': 22000.0})
+  Nitrogen T=300.0 P=30000.0 bar: ('error', 'ValueError: unable to calculate melting line T(p) for polynomial_in_Theta curve for p=3e+09; bounds are 12523,2.24718e+09 Pa')
+  PropsSI Methane 1500 K: 5863735.8773570005
+
+=== G. Peng-Robinson for pure fluids ===
+  Nitrogen 293 K 1 atm phase=free: ('ok', {'Z_PR': 0.99949, 'Z_HEOS': 0.99976, 'h_PR': 8516.26, 'h_HEOS': 8517.79, 's_PR': 170.3837, 's_HEOS': 190.987})
+  Nitrogen 293 K 1 atm phase=gas: ('ok', {'Z_PR': 0.99949, 'Z_HEOS': 0.99976, 'h_PR': 8516.26, 'h_HEOS': 8517.79, 's_PR': 170.3837, 's_HEOS': 190.987})
+  Hydrogen 293 K 1 atm phase=free: ('ok', {'Z_PR': 1.00027, 'Z_HEOS': 1.0006, 'h_PR': 7780.67, 'h_HEOS': 7781.95, 's_PR': 89.4318, 's_HEOS': 107.1122})
+  Hydrogen 293 K 1 atm phase=gas: ('ok', {'Z_PR': 1.00027, 'Z_HEOS': 1.0006, 'h_PR': 7780.67, 'h_HEOS': 7781.95, 's_PR': 89.4318, 's_HEOS': 107.1122})
+  Helium 293 K 1 atm phase=free: ('ok', {'Z_PR': 1.00015, 'Z_HEOS': 1.00049, 'h_PR': 6114.11, 'h_HEOS': 6114.98, 's_PR': 101.8506, 's_HEOS': 111.5142})
+  Helium 293 K 1 atm phase=gas: ('ok', {'Z_PR': 1.00015, 'Z_HEOS': 1.00049, 'h_PR': 6114.11, 'h_HEOS': 6114.98, 's_PR': 101.8506, 's_HEOS': 111.5142})
+  Argon 293 K 1 atm phase=free: ('ok', {'Z_PR': 0.999, 'Z_HEOS': 0.99931, 'h_PR': 6083.42, 'h_HEOS': 6085.1, 's_PR': 141.9726, 's_HEOS': 154.364})
+  Argon 293 K 1 atm phase=gas: ('ok', {'Z_PR': 0.999, 'Z_HEOS': 0.99931, 'h_PR': 6083.42, 'h_HEOS': 6085.1, 's_PR': 141.9726, 's_HEOS': 154.364})
+  N2 293 K 241 bar gas imposed: ('ok', {'Z_PR': 1.04826, 'Z_HEOS': 1.08452, 'h_PR': 7349.43, 'h_HEOS': 7470.4, 's_PR': 121.1411, 's_HEOS': 141.8005})
+
+=== H. air representations (states rel. to 293.15 K, 1 atm) ===
+  HEOS pseudo-pure Air   T=293.15 P=   1.0  Z=0.99962  cp=1006.14  h-h0=   0.000 kJ/kg  s-s0=   0.000 J/kgK  M=28.9655 g/mol
+  HEOS pseudo-pure Air   T=293.15 P= 241.0  Z=1.05426  cp=1321.92  h-h0= -40.429 kJ/kg  s-s0=-1703.950 J/kgK  M=28.9655 g/mol
+  HEOS pseudo-pure Air   T=423.15 P= 241.0  Z=1.10400  cp=1148.35  h-h0= 117.363 kJ/kg  s-s0=-1256.539 J/kgK  M=28.9655 g/mol
+  HEOS pseudo-pure Air   T=233.15 P= 241.0  Z=0.97891  cp=1561.23  h-h0=-126.045 kJ/kg  s-s0=-2031.768 J/kgK  M=28.9655 g/mol
+  HEOS pseudo-pure Air   T=293.15 P= 700.0  Z=1.55569  cp=1347.93  h-h0= -39.789 kJ/kg  s-s0=-2083.306 J/kgK  M=28.9655 g/mol
+  HEOS N2/O2/Ar          T=293.15 P=   1.0  Z=0.99965  cp=1006.40  h-h0=   0.000 kJ/kg  s-s0=   0.000 J/kgK  M=28.9586 g/mol
+  HEOS N2/O2/Ar          T=293.15 P= 241.0  Z=1.05556  cp=1321.39  h-h0= -40.495 kJ/kg  s-s0=-1705.005 J/kgK  M=28.9586 g/mol
+  HEOS N2/O2/Ar          T=423.15 P= 241.0  Z=1.10522  cp=1148.47  h-h0= 117.269 kJ/kg  s-s0=-1257.680 J/kgK  M=28.9586 g/mol
+  HEOS N2/O2/Ar          T=233.15 P= 241.0  Z=0.97997  cp=1560.44  h-h0=-126.072 kJ/kg  s-s0=-2032.671 J/kgK  M=28.9586 g/mol
+  HEOS N2/O2/Ar          T=293.15 P= 700.0  Z=1.55647  cp=1348.37  h-h0= -40.096 kJ/kg  s-s0=-2085.623 J/kgK  M=28.9586 g/mol
+  PR N2/O2/Ar            T=293.15 P=   1.0  Z=0.99938  cp=1006.66  h-h0=   0.000 kJ/kg  s-s0=   0.000 J/kgK  M=28.9586 g/mol
+  PR N2/O2/Ar            T=293.15 P= 241.0  Z=1.02454  cp=1320.72  h-h0= -44.281 kJ/kg  s-s0=-1706.706 J/kgK  M=28.9586 g/mol
+  PR N2/O2/Ar            T=423.15 P= 241.0  Z=1.07973  cp=1155.25  h-h0= 114.155 kJ/kg  s-s0=-1257.558 J/kgK  M=28.9586 g/mol
+  PR N2/O2/Ar            T=233.15 P= 241.0  Z=0.94643  cp=1538.18  h-h0=-129.256 kJ/kg  s-s0=-2031.976 J/kgK  M=28.9586 g/mol
+  PR N2/O2/Ar            T=293.15 P= 700.0  Z=1.42537  cp=1357.05  h-h0= -49.425 kJ/kg  s-s0=-2084.780 J/kgK  M=28.9586 g/mol
