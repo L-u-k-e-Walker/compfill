@@ -1,0 +1,130 @@
+{
+  "name": "Nitrox 32 to 232 bar, 11.1 L aluminium cylinder",
+  "outputs": {
+    "fill time": [
+      22.568365395168925,
+      "min"
+    ],
+    "final mass": [
+      2.752058579039743,
+      "kg"
+    ],
+    "final mass as standard volume (CGA_US)": [
+      2.2679787342855113,
+      "m\u00b3"
+    ],
+    "mass added": [
+      2.738538182115935,
+      "kg"
+    ],
+    "end-of-fill pressure": [
+      232.0,
+      "bar a"
+    ],
+    "end-of-fill gas temperature": [
+      40.06160882759099,
+      "\u00b0C"
+    ],
+    "end-of-fill Z": [
+      1.0524041982869394,
+      "\u2013"
+    ],
+    "end-of-fill wall temperature": [
+      38.76276447927734,
+      "\u00b0C"
+    ],
+    "settled pressure (fully cooled to ambient)": [
+      210.89859133993502,
+      "bar a"
+    ],
+    "pressure at end of settle phase": [
+      211.00403796255964,
+      "bar a"
+    ],
+    "gas temperature at end of settle phase": [
+      20.100000000000023,
+      "\u00b0C"
+    ],
+    "settle time": [
+      15.241786915059974,
+      "h"
+    ],
+    "number of stages": [
+      7.0,
+      "(auto at design pressure 232 bar)"
+    ],
+    "hottest stage discharge during fill": [
+      131.50745644683116,
+      "\u00b0C"
+    ],
+    "discharge limit": [
+      150.0,
+      "\u00b0C"
+    ],
+    "compressor shaft energy": [
+      0.4267601766565145,
+      "kWh"
+    ],
+    "compressor electric energy": [
+      0.48828395498457067,
+      "kWh"
+    ],
+    "specific electric energy": [
+      0.17830094835752755,
+      "kWh/kg"
+    ],
+    "specific electric energy per standard m\u00b3 (CGA_US)": [
+      0.21635769646351688,
+      "kWh/m\u00b3"
+    ],
+    "heat rejected in intercoolers": [
+      0.3658866971266279,
+      "kWh"
+    ],
+    "heat rejected in aftercooler": [
+      0.0689753699792581,
+      "kWh"
+    ],
+    "motor and mechanical losses": [
+      0.06152377832805587,
+      "kWh"
+    ],
+    "train isentropic efficiency (fill average)": [
+      0.7500000000000105,
+      "\u2013"
+    ],
+    "overall isothermal efficiency, shaft (fill average)": [
+      0.6462155426613074,
+      "\u2013"
+    ],
+    "overall isothermal efficiency, electric (fill average)": [
+      0.5647923842859823,
+      "\u2013"
+    ],
+    "mechanical \u00d7 motor efficiency": [
+      0.874,
+      "\u2013"
+    ],
+    "heat from gas into wall during fill": [
+      0.0748299894823339,
+      "kWh"
+    ],
+    "heat from wall to ambient during fill": [
+      0.005220133264215676,
+      "kWh"
+    ],
+    "heat from wall to ambient, fill + settle": [
+      0.08595922379933506,
+      "kWh"
+    ],
+    "energy balance residual": [
+      -2.3841725831563202e-15,
+      "(of electric energy)"
+    ],
+    "mass balance residual": [
+      0.0,
+      "\u2013"
+    ]
+  },
+  "warnings": []
+}

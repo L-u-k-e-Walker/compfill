@@ -1,0 +1,20 @@
+# Cascade / source fill (mode B): nitrogen from a large 300 bar bank through a 1 mm
+# orifice into an empty 10 L steel cylinder, to 200 bar. No compressor: the classic hot
+# fill, where the heating comes from the flow work of the gas pushed into the tank.
+name: N2 cascade fill, 300 bar bank to 200 bar, 10 L steel cylinder
+gas: N2
+units: {pressure: bar, temperature: C}
+mode: B
+reservoir:
+  pressure: 300 bar
+  temperature: 20 C
+  orifice_diameter: 1 mm
+  Cd: 0.8                    # assumed
+tank:
+  volume: 10 L
+  wall:
+    - {material: steel_CrMo, mass: 14 kg, mass_source: assumed}
+  initial_pressure: 1 atm
+ambient_temperature: 20 C
+fill:
+  target_pressure: 200 bar

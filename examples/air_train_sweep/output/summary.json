@@ -1,0 +1,62 @@
+{
+  "name": "Air train, 1 atm to 3,500 psig, steady state",
+  "outputs": {
+    "number of stages": [
+      7.0,
+      ""
+    ],
+    "stage ratio": [
+      2.208908270671764,
+      "\u2013"
+    ],
+    "delivered pressure": [
+      242.32975526089248,
+      "bar a"
+    ],
+    "hottest discharge": [
+      132.89317719088422,
+      "\u00b0C"
+    ],
+    "discharge limit": [
+      150.0,
+      "\u00b0C"
+    ],
+    "shaft power": [
+      1.4512755757735036,
+      "kW"
+    ],
+    "electric power": [
+      1.660498370450233,
+      "kW"
+    ],
+    "specific electric energy": [
+      0.23062210928674548,
+      "kWh/kg"
+    ],
+    "specific electric energy per standard m\u00b3 (CGA_US)": [
+      0.27674972840837214,
+      "kWh/m\u00b3"
+    ],
+    "intercooler duty": [
+      1.2577818025021217,
+      "kW"
+    ],
+    "aftercooler duty": [
+      0.24838147504577635,
+      "kW"
+    ],
+    "train isentropic efficiency": [
+      0.7499999999999484,
+      "\u2013"
+    ],
+    "overall isothermal efficiency, shaft": [
+      0.6333429724428422,
+      "\u2013"
+    ],
+    "overall isothermal efficiency, electric": [
+      0.5535417579150441,
+      "\u2013"
+    ]
+  },
+  "warnings": []
+}

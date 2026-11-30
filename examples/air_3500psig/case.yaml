@@ -1,0 +1,30 @@
+# Breathing-air style fill: compressor (mode A) into a 50 L steel cylinder.
+# Target is the SETTLED pressure: the overfill solver finds the end-of-fill pressure
+# that cools down to 3,500 psig. Same case as studies/gate2_air_fill.
+name: Air to 3,500 psig settled, 50 L steel cylinder, 300 SLPM
+gas: air                     # CoolProp pseudo-pure air (Lemmon et al. 2000)
+backend: HEOS
+reference: CGA_US            # 70 °F, 1 atm
+units: {pressure: psig, temperature: C}
+mode: A
+compressor:
+  suction_pressure: 1 atm
+  suction_temperature: 20 C
+  flow: 300 SLPM
+  stages: auto
+  efficiency: 0.75           # isentropic, assumed
+  intercooler_outlet: 30 C
+  aftercooler_outlet: 30 C
+  discharge_limit: 150 C
+tank:
+  volume: 50 L
+  L_over_D: 3
+  wall:
+    - {material: steel_CrMo, mass: 60 kg, mass_source: assumed}
+  initial_pressure: 1 atm
+  initial_temperature: 20 C
+ambient_temperature: 20 C
+fill:
+  target_pressure: 3500 psig
+  target_is: settled         # overfill solver
+sweep: {stages: [3, 8]}

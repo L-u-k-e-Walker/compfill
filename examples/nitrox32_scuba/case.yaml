@@ -1,0 +1,19 @@
+# N2/O2 mixture: premixed nitrox 32 (68 % N2, 32 % O2 by mole) compressed into an
+# 11.1 L aluminium scuba cylinder to 232 bar. Uses the HEOS mixture model (GERG-type
+# N2-O2 parameters, Gernert 2013). Learning example only: oxygen-enriched gas at high
+# pressure has fire hazards this tool does not consider.
+name: Nitrox 32 to 232 bar, 11.1 L aluminium cylinder
+gas: {N2: 0.68, O2: 0.32}
+units: {pressure: bar, temperature: C}
+mode: A
+compressor:
+  flow: 100 SLPM
+  stages: auto
+tank:
+  volume: 11.1 L
+  L_over_D: 4
+  wall:
+    - {material: aluminium_6061, mass: 14 kg, mass_source: assumed}
+ambient_temperature: 20 C
+fill:
+  target_pressure: 232 bar

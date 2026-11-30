@@ -3,9 +3,10 @@
     key_outputs(res)       every MISSION section 4 number, as a dict of (value, unit)
     markdown(res, ...)     the same as Markdown tables
     plot_history(res, p)   P, T (gas and wall), mass and power vs time (small multiples)
-    plot_stages(res, p)    per-stage work, cooler duty and discharge T at the end of the fill
-    plot_ts(res, p)        T-s diagram of the train states at the end of the fill
+    plot_stages(tr, Tlim, p) per-stage work, cooler duty and discharge T of a train result
+    plot_ts(tr, fluid, p)  T-s diagram of the train states
     plot_sankey(res, p)    where the electric energy went (fill + settle)
+    plot_sweep(df, Tlim, p) stage-count sweep
 """
 from __future__ import annotations
 
@@ -21,7 +22,24 @@ from .plotstyle import LIMIT, SERIES, TEXT, TEXT2
 KWH = 3.6e6
 
 
-def key_outputs(res, ref=units.DEFAULT_REFERENCE) -> dict:
+class Units:
+    """Output units for pressures and temperatures (case file 'units' section)."""
+
+    def __init__(self, p_unit="bar", T_unit="C"):
+        self.p_unit, self.T_unit = p_unit, T_unit
+        self.p_label = {"bar": "bar a", "bara": "bar a"}.get(p_unit, p_unit)
+        self.T_label = {"C": "°C", "F": "°F", "K": "K"}[T_unit]
+
+    def p(self, P):
+        return units.pressure_from_SI(P, self.p_unit)
+
+    def T(self, T):
+        return units.temperature_from_SI(T, self.T_unit)
+
+
+def key_outputs(res, ref=units.DEFAULT_REFERENCE, u: Units | None = None) -> dict:
+    """Every MISSION section 4 output of a fill run: {name: (value, unit)}."""
+    u = u or Units()
     case, tf, tot = res.case, res.totals_fill, res.totals
     fluid = case.fluid
     r = units.reference(ref)
@@ -32,23 +50,23 @@ def key_outputs(res, ref=units.DEFAULT_REFERENCE) -> dict:
         "final mass": (m_end, "kg"),
         f"final mass as standard volume ({r.name})": (m_end / rho_ref, "m³"),
         "mass added": (tf["m_in"], "kg"),
-        "end-of-fill pressure": (res.end_fill.P / 1e5, "bar a"),
-        "end-of-fill gas temperature": (res.end_fill.T - 273.15, "°C"),
+        "end-of-fill pressure": (u.p(res.end_fill.P), u.p_label),
+        "end-of-fill gas temperature": (u.T(res.end_fill.T), u.T_label),
         "end-of-fill Z": (res.end_fill.Z, "–"),
-        "end-of-fill wall temperature": (tf["Tw"] - 273.15, "°C"),
-        "settled pressure (fully cooled to ambient)": (res.P_settled_inf / 1e5, "bar a"),
+        "end-of-fill wall temperature": (u.T(tf["Tw"]), u.T_label),
+        "settled pressure (fully cooled to ambient)": (u.p(res.P_settled_inf), u.p_label),
     }
     if res.end_settle is not None:
-        out["pressure at end of settle phase"] = (res.end_settle.P / 1e5, "bar a")
-        out["gas temperature at end of settle phase"] = (res.end_settle.T - 273.15, "°C")
+        out["pressure at end of settle phase"] = (u.p(res.end_settle.P), u.p_label)
+        out["gas temperature at end of settle phase"] = (u.T(res.end_settle.T), u.T_label)
         settle_s = res.series[res.series.phase == "settle"].t_s
         out["settle time"] = ((settle_s.iloc[-1] - settle_s.iloc[0]) / 3600, "h")
     if isinstance(case.supply, CompressorSupply):
         spec = case.supply.spec_run
         out.update({
             "number of stages": (case.supply.N_used, f"({case.supply.N_source})"),
-            "hottest stage discharge during fill": (res.T_d_max - 273.15, "°C"),
-            "discharge limit": (spec.T_lim - 273.15, "°C"),
+            "hottest stage discharge during fill": (u.T(res.T_d_max), u.T_label),
+            "discharge limit": (u.T(spec.T_lim), u.T_label),
             "compressor shaft energy": (tf["E_shaft"] / KWH, "kWh"),
             "compressor electric energy": (tf["E_elec"] / KWH, "kWh"),
             "specific electric energy": (tf["E_elec"] / KWH / tf["m_in"], "kWh/kg"),
@@ -71,20 +89,26 @@ def key_outputs(res, ref=units.DEFAULT_REFERENCE) -> dict:
     return out
 
 
-def markdown(res, title="Fill result", ref=units.DEFAULT_REFERENCE) -> str:
+def stage_markdown(train, u: Units | None = None, heading="") -> list[str]:
+    u = u or Units()
+    lines = ["", heading, "",
+             f"| stage | ratio | P suction {u.p_label} | T suction {u.T_label} | P discharge {u.p_label} | "
+             f"T discharge {u.T_label} | isentropic work kJ/kg | actual work kJ/kg | power kW | η_s | cooler duty kW |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for st in train.stages:
+        lines.append(f"| {st.i} | {st.r:.3f} | {u.p(st.suction.P):.4g} | {u.T(st.suction.T):.1f} | "
+                     f"{u.p(st.discharge.P):.4g} | {u.T(st.discharge.T):.1f} | {st.w_s / 1e3:.2f} | "
+                     f"{st.w / 1e3:.2f} | {st.W / 1e3:.4f} | {st.eta_s:.3f} | {st.Q_cooler / 1e3:.4f} |")
+    return lines
+
+
+def markdown(res, title="Fill result", ref=units.DEFAULT_REFERENCE, u: Units | None = None) -> str:
     lines = [f"## {title}", "", "| Output | Value | Unit |", "|---|---|---|"]
-    for k, (v, u) in key_outputs(res, ref).items():
-        lines.append(f"| {k} | {_fmt(v)} | {u} |")
+    for k, (v, unit) in key_outputs(res, ref, u).items():
+        lines.append(f"| {k} | {_fmt(v)} | {unit} |")
     if res.train_end is not None:
-        t = res.train_end.stage_table()
-        lines += ["", "Per stage at the end of the fill (delivered pressure = tank pressure):", "",
-                  "| stage | ratio | P suction bar | T suction °C | P discharge bar | T discharge °C | "
-                  "isentropic work kJ/kg | actual work kJ/kg | power kW | η_s | cooler duty kW |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|"]
-        for _, s in t.iterrows():
-            lines.append(f"| {int(s.stage)} | {s.ratio:.3f} | {s.P_suction_bar:.3f} | {s.T_suction_C:.1f} | "
-                         f"{s.P_discharge_bar:.3f} | {s.T_discharge_C:.1f} | {s.w_s_kJ_kg:.2f} | "
-                         f"{s.w_kJ_kg:.2f} | {s.W_kW:.4f} | {s.eta_s:.3f} | {s.Q_cooler_kW:.4f} |")
+        lines += stage_markdown(res.train_end, u,
+                                "Per stage at the end of the fill (delivered pressure = tank pressure):")
     if res.warnings:
         lines += ["", "Warnings:", ""] + [f"- {w}" for w in res.warnings]
     return "\n".join(lines)
@@ -150,10 +174,9 @@ def plot_history(res, path):
     plt.close(fig)
 
 
-def plot_stages(res, path):
-    tr = res.train_end
+def plot_stages(tr, T_lim, path):
     t = tr.stage_table()
-    lim = res.case.supply.spec_run.T_lim - 273.15
+    lim = T_lim - 273.15
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13, 4.4))
     a1.bar(t.stage - 0.2, t.w_s_kJ_kg, 0.36, color=SERIES[2], label="isentropic")
     a1.bar(t.stage + 0.2, t.w_kJ_kg, 0.36, color=SERIES[0], label="actual")
@@ -169,15 +192,14 @@ def plot_stages(res, path):
     for ax in (a1, a2, a3):
         ax.set_xticks(list(t.stage))
         ax.set_xlabel("stage")
-    fig.suptitle(f"Per stage at the end of the fill (tank {res.end_fill.P / 1e5:.1f} bar)", color=TEXT2, fontsize=10)
+    fig.suptitle(f"Per stage, delivered pressure {tr.P_out / 1e5:.1f} bar", color=TEXT2, fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)
 
 
-def plot_ts(res, path):
+def plot_ts(tr, fluid, path):
     """T-s diagram: compression (solid), isentropic reference (dashed), cooling (solid)."""
-    tr, fluid = res.train_end, res.case.fluid
     fig, ax = plt.subplots(figsize=(7.5, 5.2))
     s_all = []
     # faint isobars at each discharge and the suction pressure, for orientation
@@ -202,7 +224,7 @@ def plot_ts(res, path):
                     fontsize=9, color=TEXT)
         s_all += [a.s, d.s, c.s]
     ax.set(xlabel="specific entropy (kJ/(kg K))", ylabel="temperature (°C)",
-           title=f"Train at the end of the fill, T–s ({fluid.label}, {fluid.backend})")
+           title=f"Compressor train, T–s ({fluid.label}, {fluid.backend}, {tr.P_out / 1e5:.1f} bar)")
     ax.legend(loc="lower left")
     fig.tight_layout()
     fig.savefig(path, dpi=140)
@@ -252,5 +274,24 @@ def plot_sankey(res, path):
     fig.text(0.5, 0.02, "Inflows left/top, outflows right/bottom. 'Released by the gas': the stored gas holds less "
              "energy than it brought in\n(flow work at the inlet, and molecular attraction at high pressure). "
              + note, ha="center", fontsize=8, color=TEXT2)
+    fig.savefig(path, dpi=140)
+    plt.close(fig)
+
+
+def plot_sweep(df, T_lim, path):
+    """Stage-count sweep: specific energy and hottest discharge vs N (two panels, one axis each)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    a1.plot(df.N, df.spec_elec_kWh_kg, "o-", color=SERIES[0])
+    a1.set(xlabel="number of stages N", ylabel="specific electric energy (kWh/kg)", title="Energy per kg")
+    a1.set_ylim(0, None)
+    a2.plot(df.N, df.T_d_max_C, "o-", color=SERIES[1])
+    a2.axhline(T_lim - 273.15, color=LIMIT, ls="--", lw=1)
+    a2.annotate(f"limit {T_lim - 273.15:.0f} °C", (df.N.iloc[-1], T_lim - 273.15), xytext=(0, 4),
+                textcoords="offset points", ha="right", color=TEXT2, fontsize=9)
+    a2.set_yscale("log")
+    a2.set(xlabel="number of stages N", ylabel="hottest discharge (°C)", title="Hottest discharge temperature")
+    for ax in (a1, a2):
+        ax.set_xticks(list(df.N))
+    fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)

@@ -251,8 +251,10 @@ def isothermal_work(fluid, P_in, T_in, P_out, check_phase=True):
     if check_phase:
         try:
             fluid.check_phase(b, "isothermal reference outlet")
-        except PhaseError as e:
-            return None, f"isothermal reference undefined: {e}"
+        except PhaseError:
+            return None, (f"isothermal reference work not defined: at the suction temperature "
+                          f"{T_in - 273.15:.1f} °C, {P_out / 1e5:.4g} bar is not a gas state for {fluid.label} "
+                          "(it would be liquid or two-phase), so isothermal efficiencies are not reported")
     return (b.h - a.h) - T_in * (b.s - a.s), None
 
 

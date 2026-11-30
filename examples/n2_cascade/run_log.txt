@@ -1,0 +1,19 @@
+N2 cascade fill, 300 bar bank to 200 bar, 10 L steel cylinder  (mode B, N2, HEOS)
+  fill time                                                  0.683589 min
+  final mass                                                 1.91085 kg
+  final mass as standard volume (CGA_US)                     1.64669 m³
+  mass added                                                 1.8992 kg
+  end-of-fill pressure                                       200 bar a
+  end-of-fill gas temperature                                55.4678 °C
+  end-of-fill Z                                              1.07311 –
+  end-of-fill wall temperature                               35.1662 °C
+  settled pressure (fully cooled to ambient)                 171.713 bar a
+  pressure at end of settle phase                            171.793 bar a
+  gas temperature at end of settle phase                     20.1 °C
+  settle time                                                9.05195 h
+  heat from gas into wall during fill                        0.0277642 kWh
+  heat from wall to ambient during fill                      0.000102682 kWh
+  heat from wall to ambient, fill + settle                   0.0421662 kWh
+  energy balance residual                                    4.89499e-16 (of |dU_gas - H_in| + |dU_wall| + |Q_aw| + m_in P_end/rho_end)
+  mass balance residual                                      1.16915e-16 –
+wrote 4 files to examples/n2_cascade/output/

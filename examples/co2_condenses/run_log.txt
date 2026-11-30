@@ -1,0 +1,3 @@
+compfill: error: tank gas during the settle phase, t = 18118.4 s (302.0 min): the state (61.435 bar, 23.00 °C) is two-phase for CO2. compfill models single-phase gas only and stops here.
+ERROR conda.cli.main_run:execute(149): `conda run compfill run examples/co2_condenses//case.yaml --out examples/co2_condenses//output` failed. (See above for error)
+CO2 fill to 75 bar (stops when the cooling gas would condense)  (mode A, CO2, HEOS)
